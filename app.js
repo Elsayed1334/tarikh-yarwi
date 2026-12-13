@@ -128,6 +128,12 @@ function viewHome() {
       '<a class="qbtn" href="#/daily">تحدي اليوم<small>نفس الأسئلة للجميع</small></a>' +
       '<a class="qbtn" href="#/bank">أسئلة بالتاريخ<small>' + num(QUESTIONS.length) + ' سؤالًا بمصادرها</small></a>' +
     '</section>' +
+    '<section class="panel" style="margin-top:14px;border-color:rgba(217,180,108,.4)">' +
+      '<h2 style="margin:0 0 6px">تحدي الأصدقاء</h2>' +
+      '<p class="small muted" style="margin:0 0 10px">أنشئ كودًا من ٦ حروف، يفتحه صديقك ويلعب نفس الأسئلة العشرة، وتظهر المقارنة فورًا. بلا حساب وبلا إنترنت.</p>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+      '<button class="btn primary" id="homeChallenge">أنشئ تحديًا</button>' +
+      '<a class="btn" href="#/challenge">عندي كود</a></div></section>' +
     '<div class="section-head"><h2>حكايات مختارة</h2><a href="#/cats">كل الأقسام</a></div>' +
     '<div class="rail">' + featured.map(function (s) { return card(s, true); }).join('') + '</div>' +
     '<div class="section-head"><h2>الأقسام</h2><a href="#/cats">عرض الكل</a></div>' +
@@ -141,6 +147,8 @@ function viewHome() {
     function () {
       var f = document.getElementById('hs'), q = document.getElementById('hq');
       f.addEventListener('submit', function (e) { e.preventDefault(); location.hash = '#/search/' + encodeURIComponent(q.value.trim()); });
+      var hc = document.getElementById('homeChallenge');
+      if (hc) hc.addEventListener('click', function () { withName(function () { location.hash = '#/duel/' + MP.code(); }); });
     }
   );
 }
@@ -191,12 +199,14 @@ function viewStory(id) {
     '<div class="chips">' + tags + '</div>' +
     '<div class="share-row">' +
       '<button class="btn primary" id="shareBtn">مشاركة الحكاية</button>' +
-      '<a class="btn" href="#/quiz/' + st.id + '">اختبر نفسك في هذه الحكاية</a>' +
+      '<button class="btn" id="dlBtn">تحميل الحكاية</button>' +
+      '<a class="btn" href="#/quiz/' + st.id + '">اختبر نفسك</a>' +
     '</div>' +
     '<nav class="story-nav">' + (prev ? '<a href="#/story/' + prev.id + '">→ ' + esc(prev.t) + '</a>' : '<span></span>') +
       (next ? '<a href="#/story/' + next.id + '" style="text-align:end">' + esc(next.t) + ' ←</a>' : '<span></span>') + '</nav>' +
     '</article>', function () {
       document.getElementById('shareBtn').addEventListener('click', function () { share(st.t, 'من موقع التاريخ يروي: ' + st.t); });
+      document.getElementById('dlBtn').addEventListener('click', function () { downloadStory(st); });
     });
 }
 
@@ -502,6 +512,7 @@ function viewDownload() {
     '<div class="panel"><h2 style="margin-top:0">أندرويد (APK)</h2>' +
       '<p class="small muted">التطبيق يحمل الحكايات داخله ويعمل بدون إنترنت. التحدي ولوحة الترتيب يحتاجان اتصالًا.</p>' +
       '<a class="btn primary block" href="' + apk + '">تحميل ملف APK</a>' +
+      '<div style="height:8px"></div><button class="btn block" id="dlAll">تحميل كل الحكايات كملف نصي</button>' +
       '<p class="small muted" style="margin-top:10px">قد يطلب الهاتف السماح بتثبيت تطبيقات من مصادر غير معروفة، وهو تحذير عادي لأي تطبيق خارج المتجر.</p></div>' +
     '<div class="panel"><h2 style="margin-top:0">آيفون وأي هاتف آخر</h2>' +
       '<ol class="small muted" style="padding-inline-start:18px;line-height:1.95">' +
@@ -513,6 +524,7 @@ function viewDownload() {
       '<p class="small muted">أرسل الرابط لمن تحب، أو شارك حكاية بعينها من صفحتها.</p>' +
       '<button class="btn block" id="shareSite">مشاركة رابط الموقع</button></div>', function () {
       document.getElementById('shareSite').addEventListener('click', function () { share('التاريخ يروي', 'حكايات موثقة من تاريخ العالم، لكل معلومة مصدر.'); });
+      var da = document.getElementById('dlAll'); if (da) da.addEventListener('click', downloadAll);
     });
 }
 
@@ -545,6 +557,70 @@ function viewAbout() {
     });
 }
 
+/* ---------- theme ---------- */
+function applyTheme(t) {
+  if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  else document.documentElement.removeAttribute('data-theme');
+  try { localStorage.setItem('ty_theme', t); } catch (e) {}
+}
+function initThemeBtn() {
+  var b = document.getElementById('themeBtn');
+  if (!b || b.__wired) return;
+  b.__wired = true;
+  b.addEventListener('click', function () {
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    applyTheme(isLight ? 'dark' : 'light');
+    toast(isLight ? 'الوضع الليلي' : 'الوضع النهاري');
+  });
+}
+
+/* ---------- download ---------- */
+function storyText(st) {
+  var L = [];
+  L.push('التاريخ يروي — ' + st.t);
+  L.push(catName(st.cat) + ' · ' + st.era + ' · ' + num(st.read) + ' دقائق قراءة');
+  if (st.folk) L.push('وسم: رواية شعبية — غير مؤكدة تاريخيًا');
+  L.push(siteUrl() + '#/story/' + st.id);
+  L.push('');
+  L.push(st.intro || '');
+  L.push('');
+  (st.body || []).forEach(function (p) { L.push(p); L.push(''); });
+  var k = st.known || {};
+  L.push('ما الذي نعرفه فعلًا؟');
+  L.push('مؤكد في المصادر:');
+  (k.yes || []).forEach(function (x) { L.push('  - ' + x); });
+  L.push('رواية شعبية أو غير مؤكدة:');
+  (k.no || []).forEach(function (x) { L.push('  - ' + x); });
+  L.push('');
+  L.push('المصادر:');
+  (st.src || []).forEach(function (x, i) { L.push('  ' + num(i + 1) + '. ' + x); });
+  L.push('');
+  L.push('المصادر مذكورة بالعمل نفسه (مؤلف وعنوان وسنة)، والموقع يفصل بين المؤكد والرواية الشعبية.');
+  return L.join('\n');
+}
+function saveText(filename, text) {
+  try {
+    var blob = new Blob(['\ufeff' + text], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename; a.rel = 'noopener';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 4000);
+    return true;
+  } catch (e) { return false; }
+}
+function downloadStory(st) {
+  if (location.protocol === 'file:') { toast('الحكاية محفوظة داخل التطبيق وتُقرأ بدون إنترنت'); return; }
+  var ok = saveText('tarikh-yarwi-' + st.id + '.txt', storyText(st));
+  toast(ok ? 'تم تحميل الحكاية' : 'تعذّر التحميل على هذا المتصفح');
+}
+function downloadAll() {
+  if (location.protocol === 'file:') { toast('كل الحكايات محفوظة داخل التطبيق'); return; }
+  var txt = S.map(function (st) { return storyText(st) + '\n\n' + new Array(60).join('=') + '\n\n'; }).join('');
+  var ok = saveText('tarikh-yarwi-all-stories.txt', 'التاريخ يروي — ' + num(S.length) + ' حكاية\n\n' + txt);
+  toast(ok ? 'جارٍ تحميل كل الحكايات' : 'تعذّر التحميل');
+}
+
 /* ---------- router ---------- */
 function route() {
   var parts = (location.hash || '#/').replace(/^#/, '').split('/').filter(Boolean);
@@ -570,8 +646,8 @@ function route() {
 }
 
 window.addEventListener('hashchange', route);
-document.addEventListener('DOMContentLoaded', route);
-if (document.readyState !== 'loading') route();
+document.addEventListener('DOMContentLoaded', function () { initThemeBtn(); route(); });
+if (document.readyState !== 'loading') { initThemeBtn(); route(); }
 
 /* close sheet on backdrop */
 document.getElementById('sheet').addEventListener('click', function (e) {

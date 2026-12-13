@@ -639,6 +639,14 @@ function viewKing(id) {
     knownBlock(k) + srcBlock(k) + tagsBlock(k) + '</article>');
 }
 
+function timelineBlock(w) {
+  var tl = w.timeline ? LA(w.timeline) : [];
+  if (!tl.length) return '';
+  return '<section class="timeline"><h2>' + T('سنة بسنة') + '</h2><ol>' + tl.map(function (r) {
+    return '<li><b>' + esc(r.y) + '</b><span>' + esc(r.t) + '</span></li>';
+  }).join('') + '</ol></section>';
+}
+
 function viewWars() {
   var list = window.WARS || [];
   var cards = list.map(function (w) {
@@ -660,10 +668,12 @@ function viewWar(id) {
     '<div><span>' + T('الأطراف') + '</span><ul>' + parties + '</ul></div>' +
     '<div><span>' + T('السبب') + '</span><b>' + esc(L(w.cause)) + '</b></div>' +
     '<div><span>' + T('النتيجة') + '</span><b>' + esc(L(w.result)) + '</b></div>' +
+    (w.losses ? '<div><span>' + T('الخسائر') + '</span><b>' + esc(L(w.losses)) + '</b></div>' : '') +
     '</div>';
   render('<article class="story">' +
     '<div class="chips"><span class="chip gold">' + T('حرب') + '</span><span class="chip">' + esc(L(w.years)) + '</span></div>' +
     '<h1>' + esc(L(w.name)) + '</h1>' + facts +
+    timelineBlock(w) +
     '<div class="story-body">' + bodyBlock(w) + '</div>' +
     knownBlock(w) + srcBlock(w) + tagsBlock(w) + '</article>');
 }

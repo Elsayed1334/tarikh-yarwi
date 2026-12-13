@@ -125,6 +125,8 @@ window.UI_EN = {
   'لكل حرب كبرى: الأطراف، والسنة، والسبب، والنتيجة، والمكان.': 'For every major war: the parties, the year, the cause, the result and the place.',
   'لكل حضارة: النشأة، والإنجازات، والسقوط.': 'For every civilisation: its rise, its achievements and its fall.',
   'السنة': 'Year',
+  'الخسائر': 'Losses',
+  'سنة بسنة': 'Year by year',
   'المكان': 'Place',
   'الأطراف': 'Parties',
   'السبب': 'Cause',

@@ -367,3 +367,20 @@ html[dir="ltr"] .lead{line-height:1.75}
 html[dir="ltr"] h1{font-family:'Cairo',system-ui,sans-serif;letter-spacing:-.2px}
 html[dir="ltr"] h2,html[dir="ltr"] .score-big{font-family:'Cairo',system-ui,sans-serif}
 html[dir="ltr"] .code{letter-spacing:.35rem}
+
+/* narrator bar */
+.narr{position:fixed;left:0;right:0;bottom:64px;z-index:60;background:rgba(24,20,16,.97);border-top:1px solid rgba(212,175,55,.35);padding:10px 14px;display:flex;flex-direction:column;gap:8px;color:#f4ead6;backdrop-filter:blur(8px)}
+[data-theme="light"] .narr{background:rgba(255,252,245,.98);color:#2b2318;border-top-color:rgba(160,120,40,.35)}
+.narr-title{font-size:.9rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.narr-row{display:flex;align-items:center;gap:10px}
+.narr-btn{background:transparent;border:1px solid rgba(212,175,55,.5);color:inherit;border-radius:10px;min-width:42px;height:34px;font-size:1rem;cursor:pointer}
+.narr-progress{font-size:.78rem;opacity:.8;margin-inline-start:auto}
+/* podcast */
+.ep-list{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.ep{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.18);border-radius:16px;padding:12px}
+[data-theme="light"] .ep{background:#fffdf7;border-color:rgba(160,120,40,.2)}
+.ep-num{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:rgba(212,175,55,.18);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.ep-main{flex:1;min-width:0}
+.ep-main b{display:block;margin-bottom:4px}
+.ep-main p{margin:0 0 6px}
+.ep-play{white-space:nowrap}

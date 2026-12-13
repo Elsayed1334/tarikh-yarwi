@@ -93,7 +93,7 @@ function card(st, withArt) {
 /* ---------- top-level chrome ---------- */
 function syncTabs() {
   var path = (location.hash || '#/').replace('#/', '').split('/')[0] || 'home';
-  var map = { '': 'home', 'cats': 'cats', 'cat': 'cats', 'story': 'cats', 'search': 'cats', 'challenge': 'challenge', 'daily': 'challenge', 'duel': 'challenge', 'board': 'board', 'bank': 'cats', 'about': 'home' };
+  var map = { '': 'home', 'cats': 'cats', 'cat': 'cats', 'story': 'cats', 'search': 'cats', 'challenge': 'challenge', 'daily': 'challenge', 'duel': 'challenge', 'board': 'board', 'bank': 'cats', 'podcast': 'podcast', 'about': 'home' };
   var on = map[path] || 'home';
   Array.prototype.forEach.call(document.querySelectorAll('.tabbar a'), function (a) {
     a.classList.toggle('on', a.getAttribute('data-tab') === on);
@@ -205,6 +205,7 @@ function viewStory(id) {
     '<div class="chips">' + tags + '</div>' +
     '<div class="share-row">' +
       '<button class="btn primary" id="shareBtn">مشاركة الحكاية</button>' +
+      '<button class="btn" id="listenBtn">استمع للحكاية</button>' +
       '<button class="btn" id="dlBtn">تحميل الحكاية</button>' +
       '<a class="btn" href="#/quiz/' + st.id + '">اختبر نفسك</a>' +
     '</div>' +
@@ -213,6 +214,7 @@ function viewStory(id) {
     '</article>', function () {
       document.getElementById('shareBtn').addEventListener('click', function () { share(st.t, 'من موقع التاريخ يروي: ' + st.t); });
       document.getElementById('dlBtn').addEventListener('click', function () { downloadStory(st); });
+      document.getElementById('listenBtn').addEventListener('click', function () { listenStory(st); });
     });
 }
 
@@ -542,6 +544,38 @@ function viewDownload() {
 }
 
 /* ---------- about ---------- */
+function viewPodcast() {
+  var eps = (window.PODCAST || []);
+  var items = eps.map(function (ep) {
+    var st = SMAP[ep.story];
+    var title = (LANG === 'en' && ep.te) ? ep.te : ep.t;
+    var desc = (LANG === 'en' && ep.de) ? ep.de : ep.d;
+    var has = !!ep.audio;
+    return '<div class="ep" data-ep="' + ep.id + '">' +
+      '<div class="ep-num">' + num(eps.indexOf(ep) + 1) + '</div>' +
+      '<div class="ep-main"><b>' + esc(title) + '</b>' +
+      '<p class="small muted">' + esc(desc) + '</p>' +
+      '<div class="chips"><span class="chip">' + num(ep.mins) + ' ' + T('دقائق') + '</span>' +
+      '<span class="chip ' + (has ? 'ok' : '') + '">' + (has ? T('ملف صوتي') : T('قراءة صوتية من الجهاز')) + '</span>' +
+      (st ? '<a class="chip" href="#/story/' + st.id + '">' + T('اقرأ الحكاية') + '</a>' : '') + '</div></div>' +
+      '<button class="btn primary ep-play" data-play="' + ep.id + '">' + T('استمع') + '</button>' +
+      '</div>';
+  }).join('');
+  render('<h1>' + T('بودكاست التاريخ يروي') + '</h1>' +
+    '<p class="muted small">' + T('حلقات صوتية من حكايات الموقع: نفس المحتوى الموثّق، مسموع بدل ما يكون مقروء.') + '</p>' +
+    '<div class="ep-list">' + items + '</div>' +
+    '<p class="small muted">' + T('الحلقات اللي مكتوب عليها «قراءة صوتية من الجهاز» بتشتغل بصوت المتصفح العربي؛ لو جهازك مفيهوش صوت عربي مثبّت، هتلاقي رسالة توضّح كده.') + '</p>', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-play]'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-play');
+        var ep = (window.PODCAST || []).filter(function (x) { return x.id === id; })[0];
+        if (!ep) return;
+        playEpisode(ep, SMAP[ep.story]);
+      });
+    });
+  });
+}
+
 function viewAbout() {
   render('<h1>عن التاريخ يروي</h1>' +
     '<p>موقع عربي لحكايات التاريخ، مكتوب ليكون مفهومًا على الهاتف، وكل حكاية فيه تحمل مصادرها في آخرها.</p>' +
@@ -634,6 +668,145 @@ function localizeDOM() {
   });
 }
 
+/* ---------- narrator (صوت الحكايات) ---------- */
+var NR = { active: false, paused: false, rate: 1, queue: [], qi: 0, title: '', el: null, audio: null };
+
+function speechSupported() { return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined'; }
+
+function arVoice() {
+  if (!speechSupported()) return null;
+  var vs = window.speechSynthesis.getVoices() || [];
+  for (var i = 0; i < vs.length; i++) { if (/^ar(\b|-|_)/i.test(vs[i].lang)) return vs[i]; }
+  return null;
+}
+
+function narratorBar() {
+  var bar = document.getElementById('narr');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'narr';
+    bar.className = 'narr';
+    bar.hidden = true;
+    bar.innerHTML = '<div class="narr-title" id="narrTitle"></div>' +
+      '<div class="narr-row">' +
+        '<button class="narr-btn" id="narrPlay" aria-label="إيقاف مؤقت">⏸</button>' +
+        '<button class="narr-btn" id="narrStop" aria-label="إيقاف">✕</button>' +
+        '<button class="narr-btn" id="narrRate" aria-label="السرعة">1×</button>' +
+        '<span class="narr-progress" id="narrProg"></span>' +
+      '</div>';
+    document.body.appendChild(bar);
+    document.getElementById('narrPlay').addEventListener('click', function () { nrToggle(); });
+    document.getElementById('narrStop').addEventListener('click', function () { nrStop(); });
+    document.getElementById('narrRate').addEventListener('click', function () { nrRate(); });
+  }
+  return bar;
+}
+
+function nrShow(title) {
+  var bar = narratorBar();
+  bar.hidden = false;
+  document.getElementById('narrTitle').textContent = title || '';
+  document.getElementById('narrPlay').textContent = '⏸';
+  document.getElementById('narrRate').textContent = NR.rate + '×';
+}
+
+function nrProgress() {
+  var p = document.getElementById('narrProg');
+  if (!p) return;
+  if (NR.audio) {
+    var d = NR.audio.duration || 0, c = NR.audio.currentTime || 0;
+    p.textContent = d ? fmtTime(c) + ' / ' + fmtTime(d) : '';
+  } else {
+    p.textContent = NR.queue.length ? (num(NR.qi + 1) + ' / ' + num(NR.queue.length)) : '';
+  }
+}
+
+function nrStop() {
+  NR.active = false; NR.paused = false; NR.queue = []; NR.qi = 0;
+  if (NR.audio) { try { NR.audio.pause(); } catch (e) {} NR.audio = null; }
+  if (speechSupported()) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  var bar = document.getElementById('narr');
+  if (bar) bar.hidden = true;
+  var b = document.getElementById('listenBtn');
+  if (b) b.textContent = T('استمع للحكاية');
+}
+
+function nrToggle() {
+  if (NR.audio) {
+    if (NR.audio.paused) { NR.audio.play(); } else { NR.audio.pause(); }
+    document.getElementById('narrPlay').textContent = NR.audio.paused ? '▶' : '⏸';
+    return;
+  }
+  if (!speechSupported()) return;
+  if (NR.paused) { window.speechSynthesis.resume(); NR.paused = false; document.getElementById('narrPlay').textContent = '⏸'; }
+  else { window.speechSynthesis.pause(); NR.paused = true; document.getElementById('narrPlay').textContent = '▶'; }
+}
+
+function nrRate() {
+  NR.rate = NR.rate >= 1.5 ? 0.75 : (NR.rate === 0.75 ? 1 : (NR.rate === 1 ? 1.25 : 1.5));
+  document.getElementById('narrRate').textContent = NR.rate + '×';
+  if (NR.audio) { NR.audio.playbackRate = NR.rate; return; }
+  if (NR.active) { var q = NR.queue.slice(NR.qi); nrSpeakQueue(q, NR.title, true); }
+}
+
+function nrSpeakQueue(parts, title, keepBar) {
+  if (!speechSupported()) {
+    toast(T('الصوت مش متاح على هذا الجهاز. جرّب المتصفح.'));
+    return;
+  }
+  window.speechSynthesis.cancel();
+  NR.queue = parts.filter(Boolean); NR.qi = 0; NR.active = true; NR.paused = false; NR.audio = null; NR.title = title || '';
+  if (!keepBar) nrShow(title);
+  nrProgress();
+  var v = arVoice();
+  (function next() {
+    if (!NR.active) return;
+    if (NR.qi >= NR.queue.length) { nrStop(); return; }
+    var u = new SpeechSynthesisUtterance(NR.queue[NR.qi]);
+    u.lang = v ? v.lang : 'ar-SA';
+    if (v) u.voice = v;
+    u.rate = NR.rate;
+    u.onend = function () { if (!NR.active) return; NR.qi++; nrProgress(); next(); };
+    u.onerror = function () { if (!NR.active) return; NR.qi++; nrProgress(); next(); };
+    window.speechSynthesis.speak(u);
+  })();
+}
+
+function storyParts(st) {
+  var out = [st.t + '.'];
+  if (st.intro) out.push(st.intro);
+  (st.body || []).forEach(function (p) { out.push(p); });
+  return out;
+}
+
+function listenStory(st) {
+  var b = document.getElementById('listenBtn');
+  if (NR.active) { nrStop(); return; }
+  if (!speechSupported()) { toast(T('الصوت مش متاح على هذا المتصفح.')); return; }
+  var v = arVoice();
+  if (!v) { toast(T('مفيش صوت عربي مثبّت على الجهاز.')); }
+  if (b) b.textContent = T('إيقاف الاستماع');
+  nrSpeakQueue(storyParts(st), st.t);
+}
+
+function playEpisode(ep, st) {
+  if (ep.audio) {
+    nrStop();
+    var a = new Audio(ep.audio);
+    a.playbackRate = NR.rate;
+    NR.audio = a; NR.active = true; NR.title = ep.t;
+    nrShow(ep.t);
+    a.addEventListener('timeupdate', nrProgress);
+    a.addEventListener('ended', nrStop);
+    a.play().catch(function () { toast(T('تعذّر تشغيل ملف الحلقة.')); });
+    return;
+  }
+  var parts = [ep.t + '.'];
+  if (st) parts = parts.concat(storyParts(st));
+  else parts.push(ep.d);
+  nrSpeakQueue(parts, ep.t);
+}
+
 /* ---------- theme ---------- */
 function applyTheme(t) {
   if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
@@ -717,6 +890,7 @@ function route() {
     case 'board': return viewBoard();
     case 'bank': return viewBank();
     case 'download': return viewDownload();
+    case 'podcast': return viewPodcast();
     case 'about': return viewAbout();
     default: return viewHome();
   }

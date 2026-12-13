@@ -359,3 +359,11 @@ p{margin:0 0 12px}
 
 [hidden]{display:none!important}
 .sheet[hidden]{display:none}
+
+/* English typography */
+html[dir="ltr"] body{line-height:1.7}
+html[dir="ltr"] .story-body p{line-height:1.8;font-size:1.02rem}
+html[dir="ltr"] .lead{line-height:1.75}
+html[dir="ltr"] h1{font-family:'Cairo',system-ui,sans-serif;letter-spacing:-.2px}
+html[dir="ltr"] h2,html[dir="ltr"] .score-big{font-family:'Cairo',system-ui,sans-serif}
+html[dir="ltr"] .code{letter-spacing:.35rem}

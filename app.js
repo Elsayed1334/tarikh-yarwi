@@ -205,7 +205,6 @@ function viewStory(id) {
     '<div class="chips">' + tags + '</div>' +
     '<div class="share-row">' +
       '<button class="btn primary" id="shareBtn">مشاركة الحكاية</button>' +
-      '<button class="btn" id="listenBtn">استمع للحكاية</button>' +
       '<button class="btn" id="dlBtn">تحميل الحكاية</button>' +
       '<a class="btn" href="#/quiz/' + st.id + '">اختبر نفسك</a>' +
     '</div>' +
@@ -214,7 +213,6 @@ function viewStory(id) {
     '</article>', function () {
       document.getElementById('shareBtn').addEventListener('click', function () { share(st.t, 'من موقع التاريخ يروي: ' + st.t); });
       document.getElementById('dlBtn').addEventListener('click', function () { downloadStory(st); });
-      document.getElementById('listenBtn').addEventListener('click', function () { listenStory(st); });
     });
 }
 
@@ -555,8 +553,8 @@ function viewPodcast() {
       '<div class="ep-num">' + num(eps.indexOf(ep) + 1) + '</div>' +
       '<div class="ep-main"><b>' + esc(title) + '</b>' +
       '<p class="small muted">' + esc(desc) + '</p>' +
-      '<div class="chips"><span class="chip">' + num(ep.mins) + ' ' + T('دقائق') + '</span>' +
-      '<span class="chip ' + (has ? 'ok' : '') + '">' + (has ? T('ملف صوتي') : T('قراءة صوتية من الجهاز')) + '</span>' +
+      '<div class="chips"><span class="chip">' + mmss(ep.dur || ep.mins * 60) + '</span>' +
+      '<span class="chip ' + (has ? 'ok' : '') + '">' + (has ? T('ملف صوتي') : T('قريبًا')) + '</span>' +
       (st ? '<a class="chip" href="#/story/' + st.id + '">' + T('اقرأ الحكاية') + '</a>' : '') + '</div></div>' +
       '<button class="btn primary ep-play" data-play="' + ep.id + '">' + T('استمع') + '</button>' +
       '</div>';
@@ -564,7 +562,7 @@ function viewPodcast() {
   render('<h1>' + T('بودكاست التاريخ يروي') + '</h1>' +
     '<p class="muted small">' + T('حلقات صوتية من حكايات الموقع: نفس المحتوى الموثّق، مسموع بدل ما يكون مقروء.') + '</p>' +
     '<div class="ep-list">' + items + '</div>' +
-    '<p class="small muted">' + T('الحلقات اللي مكتوب عليها «قراءة صوتية من الجهاز» بتشتغل بصوت المتصفح العربي؛ لو جهازك مفيهوش صوت عربي مثبّت، هتلاقي رسالة توضّح كده.') + '</p>', function () {
+    '<p class="small muted">' + T('الحلقات صوت مسجَّل بيشتغل من غير إنترنت بعد أول تشغيل، وتقدر تسرّع الصوت أو ترجّع للحظة معينة من الشريط.') + '</p>', function () {
     Array.prototype.forEach.call(document.querySelectorAll('[data-play]'), function (b) {
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-play');
@@ -668,16 +666,13 @@ function localizeDOM() {
   });
 }
 
-/* ---------- narrator (صوت الحكايات) ---------- */
-var NR = { active: false, paused: false, rate: 1, queue: [], qi: 0, title: '', el: null, audio: null };
+/* ---------- audio player (حلقات البودكاست) ---------- */
+var NR = { active: false, rate: 1, title: '', audio: null };
 
-function speechSupported() { return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined'; }
-
-function arVoice() {
-  if (!speechSupported()) return null;
-  var vs = window.speechSynthesis.getVoices() || [];
-  for (var i = 0; i < vs.length; i++) { if (/^ar(\b|-|_)/i.test(vs[i].lang)) return vs[i]; }
-  return null;
+function mmss(sec) {
+  sec = Math.max(0, Math.round(sec || 0));
+  var m = Math.floor(sec / 60), x = sec % 60;
+  return m + ':' + (x < 10 ? '0' : '') + x;
 }
 
 function narratorBar() {
@@ -692,12 +687,17 @@ function narratorBar() {
         '<button class="narr-btn" id="narrPlay" aria-label="إيقاف مؤقت">⏸</button>' +
         '<button class="narr-btn" id="narrStop" aria-label="إيقاف">✕</button>' +
         '<button class="narr-btn" id="narrRate" aria-label="السرعة">1×</button>' +
+        '<input class="narr-seek" id="narrSeek" type="range" min="0" max="1000" value="0" aria-label="موضع التشغيل">' +
         '<span class="narr-progress" id="narrProg"></span>' +
       '</div>';
     document.body.appendChild(bar);
     document.getElementById('narrPlay').addEventListener('click', function () { nrToggle(); });
     document.getElementById('narrStop').addEventListener('click', function () { nrStop(); });
     document.getElementById('narrRate').addEventListener('click', function () { nrRate(); });
+    document.getElementById('narrSeek').addEventListener('input', function (e) {
+      if (!NR.audio || !NR.audio.duration) return;
+      NR.audio.currentTime = (e.target.value / 1000) * NR.audio.duration;
+    });
   }
   return bar;
 }
@@ -711,100 +711,48 @@ function nrShow(title) {
 }
 
 function nrProgress() {
-  var p = document.getElementById('narrProg');
-  if (!p) return;
-  if (NR.audio) {
-    var d = NR.audio.duration || 0, c = NR.audio.currentTime || 0;
-    p.textContent = d ? fmtTime(c) + ' / ' + fmtTime(d) : '';
-  } else {
-    p.textContent = NR.queue.length ? (num(NR.qi + 1) + ' / ' + num(NR.queue.length)) : '';
-  }
+  var p = document.getElementById('narrProg'), sk = document.getElementById('narrSeek');
+  if (!p || !NR.audio) return;
+  var d = NR.audio.duration || 0, c = NR.audio.currentTime || 0;
+  p.textContent = d ? mmss(c) + ' / ' + mmss(d) : '';
+  if (sk && d && document.activeElement !== sk) sk.value = Math.round((c / d) * 1000);
 }
 
 function nrStop() {
-  NR.active = false; NR.paused = false; NR.queue = []; NR.qi = 0;
+  NR.active = false;
   if (NR.audio) { try { NR.audio.pause(); } catch (e) {} NR.audio = null; }
-  if (speechSupported()) { try { window.speechSynthesis.cancel(); } catch (e) {} }
   var bar = document.getElementById('narr');
   if (bar) bar.hidden = true;
-  var b = document.getElementById('listenBtn');
-  if (b) b.textContent = T('استمع للحكاية');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-play]'), function (b) { b.textContent = T('استمع'); });
 }
 
 function nrToggle() {
-  if (NR.audio) {
-    if (NR.audio.paused) { NR.audio.play(); } else { NR.audio.pause(); }
-    document.getElementById('narrPlay').textContent = NR.audio.paused ? '▶' : '⏸';
-    return;
-  }
-  if (!speechSupported()) return;
-  if (NR.paused) { window.speechSynthesis.resume(); NR.paused = false; document.getElementById('narrPlay').textContent = '⏸'; }
-  else { window.speechSynthesis.pause(); NR.paused = true; document.getElementById('narrPlay').textContent = '▶'; }
+  if (!NR.audio) return;
+  if (NR.audio.paused) { NR.audio.play(); document.getElementById('narrPlay').textContent = '⏸'; }
+  else { NR.audio.pause(); document.getElementById('narrPlay').textContent = '▶'; }
 }
 
 function nrRate() {
   NR.rate = NR.rate >= 1.5 ? 0.75 : (NR.rate === 0.75 ? 1 : (NR.rate === 1 ? 1.25 : 1.5));
   document.getElementById('narrRate').textContent = NR.rate + '×';
-  if (NR.audio) { NR.audio.playbackRate = NR.rate; return; }
-  if (NR.active) { var q = NR.queue.slice(NR.qi); nrSpeakQueue(q, NR.title, true); }
-}
-
-function nrSpeakQueue(parts, title, keepBar) {
-  if (!speechSupported()) {
-    toast(T('الصوت مش متاح على هذا الجهاز. جرّب المتصفح.'));
-    return;
-  }
-  window.speechSynthesis.cancel();
-  NR.queue = parts.filter(Boolean); NR.qi = 0; NR.active = true; NR.paused = false; NR.audio = null; NR.title = title || '';
-  if (!keepBar) nrShow(title);
-  nrProgress();
-  var v = arVoice();
-  (function next() {
-    if (!NR.active) return;
-    if (NR.qi >= NR.queue.length) { nrStop(); return; }
-    var u = new SpeechSynthesisUtterance(NR.queue[NR.qi]);
-    u.lang = v ? v.lang : 'ar-SA';
-    if (v) u.voice = v;
-    u.rate = NR.rate;
-    u.onend = function () { if (!NR.active) return; NR.qi++; nrProgress(); next(); };
-    u.onerror = function () { if (!NR.active) return; NR.qi++; nrProgress(); next(); };
-    window.speechSynthesis.speak(u);
-  })();
-}
-
-function storyParts(st) {
-  var out = [st.t + '.'];
-  if (st.intro) out.push(st.intro);
-  (st.body || []).forEach(function (p) { out.push(p); });
-  return out;
-}
-
-function listenStory(st) {
-  var b = document.getElementById('listenBtn');
-  if (NR.active) { nrStop(); return; }
-  if (!speechSupported()) { toast(T('الصوت مش متاح على هذا المتصفح.')); return; }
-  var v = arVoice();
-  if (!v) { toast(T('مفيش صوت عربي مثبّت على الجهاز.')); }
-  if (b) b.textContent = T('إيقاف الاستماع');
-  nrSpeakQueue(storyParts(st), st.t);
+  if (NR.audio) NR.audio.playbackRate = NR.rate;
 }
 
 function playEpisode(ep, st) {
-  if (ep.audio) {
-    nrStop();
-    var a = new Audio(ep.audio);
-    a.playbackRate = NR.rate;
-    NR.audio = a; NR.active = true; NR.title = ep.t;
-    nrShow(ep.t);
-    a.addEventListener('timeupdate', nrProgress);
-    a.addEventListener('ended', nrStop);
-    a.play().catch(function () { toast(T('تعذّر تشغيل ملف الحلقة.')); });
-    return;
-  }
-  var parts = [ep.t + '.'];
-  if (st) parts = parts.concat(storyParts(st));
-  else parts.push(ep.d);
-  nrSpeakQueue(parts, ep.t);
+  if (!ep || !ep.audio) { toast(T('الحلقة دي لسه من غير ملف صوتي.')); return; }
+  nrStop();
+  var a = new Audio(ep.audio);
+  a.preload = 'auto';
+  a.playbackRate = NR.rate;
+  NR.audio = a; NR.active = true; NR.title = ep.t;
+  nrShow(ep.t);
+  a.addEventListener('timeupdate', nrProgress);
+  a.addEventListener('loadedmetadata', nrProgress);
+  a.addEventListener('ended', nrStop);
+  a.play().then(function () {
+    var b = document.querySelector('[data-play="' + ep.id + '"]');
+    if (b) b.textContent = T('شغّال الآن');
+  }).catch(function () { toast(T('تعذّر تشغيل ملف الحلقة.')); nrStop(); });
 }
 
 /* ---------- theme ---------- */

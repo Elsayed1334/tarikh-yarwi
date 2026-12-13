@@ -384,3 +384,5 @@ html[dir="ltr"] .code{letter-spacing:.35rem}
 .ep-main b{display:block;margin-bottom:4px}
 .ep-main p{margin:0 0 6px}
 .ep-play{white-space:nowrap}
+
+.narr-seek{flex:1;min-width:60px;accent-color:#d4af37;height:4px}

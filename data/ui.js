@@ -39,6 +39,11 @@ window.UI_EN = {
   'استمع': 'Listen',
   'اقرأ الحكاية': 'Read the story',
   'ملف صوتي': 'Audio file',
+  'شغّال الآن': 'Playing',
+  'الحلقة دي لسه من غير ملف صوتي.': 'This episode has no audio file yet.',
+  'قريبًا': 'Coming soon',
+  'الحلقات صوت مسجَّل بيشتغل من غير إنترنت بعد أول تشغيل، وتقدر تسرّع الصوت أو ترجّع للحظة معينة من الشريط.': 'Episodes are recorded audio that plays offline after the first listen; you can speed it up or jump to a point on the bar.',
+
   'قراءة صوتية من الجهاز': 'Read aloud by the device',
   'دقائق': 'min',
   'حلقات صوتية من حكايات الموقع: نفس المحتوى الموثّق، مسموع بدل ما يكون مقروء.': 'Audio episodes from the site\u2019s stories: the same sourced material, heard instead of read.',

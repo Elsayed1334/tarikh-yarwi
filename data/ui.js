@@ -42,6 +42,7 @@ window.UI_EN = {
   'شغّال الآن': 'Playing',
   'الحلقة دي لسه من غير ملف صوتي.': 'This episode has no audio file yet.',
   'قريبًا': 'Coming soon',
+  'اشترك في البودكاست (RSS)': 'Subscribe to the podcast (RSS)',
   'الحلقات صوت مسجَّل بيشتغل من غير إنترنت بعد أول تشغيل، وتقدر تسرّع الصوت أو ترجّع للحظة معينة من الشريط.': 'Episodes are recorded audio that plays offline after the first listen; you can speed it up or jump to a point on the bar.',
 
   'قراءة صوتية من الجهاز': 'Read aloud by the device',

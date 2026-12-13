@@ -6,3 +6,5 @@ android/classes/
 android/dex/
 android/*.apk
 android/*.zip
+android/*.jks
+android/*.keystore

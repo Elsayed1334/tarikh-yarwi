@@ -42,8 +42,8 @@ function toast(msg) {
   toastEl.textContent = msg; toastEl.hidden = false;
   clearTimeout(toastT); toastT = setTimeout(function () { toastEl.hidden = true; }, 2200);
 }
-function num(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
-function fmtTime(sec) { sec = Math.max(0, Math.round(sec || 0)); var m = Math.floor(sec / 60), s = sec % 60; return num(m ? m + ':' + (s < 10 ? '0' : '') + s : s + ' ث'); }
+function num(n) { if (LANG === 'en') return String(n); return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function fmtTime(sec) { sec = Math.max(0, Math.round(sec || 0)); var m = Math.floor(sec / 60), s = sec % 60; return num(m ? m + ':' + (s < 10 ? '0' : '') + s : s + (LANG === 'en' ? ' s' : ' ث')); }
 function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function hashStr(s) { var h = 2166136261 >>> 0; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; }
 function todayKey(d) {

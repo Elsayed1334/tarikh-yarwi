@@ -761,6 +761,11 @@ function viewAbout() {
 var LANG = 'ar';
 try { var _l = localStorage.getItem('ty_lang'); if (_l === 'en') LANG = 'en'; } catch (e) {}
 function T(s) { return (LANG === 'en' && window.UI_EN && window.UI_EN[s]) || s; }
+function restoreStaticDOM() {
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+  while ((n = w.nextNode())) { if (n.__ar !== undefined) n.nodeValue = n.__ar; }
+}
+
 function setLang(l) {
   LANG = l;
   try { localStorage.setItem('ty_lang', l); } catch (e) {}
@@ -768,6 +773,7 @@ function setLang(l) {
   document.documentElement.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl');
   var b = document.getElementById('langLabel');
   if (b) b.textContent = l === 'en' ? 'ع' : 'EN';
+  if (l !== 'en') restoreStaticDOM();
   route();
 }
 function initLang() {
@@ -811,7 +817,7 @@ function localizeDOM() {
   var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
   var nodes = [], n;
   while ((n = w.nextNode())) { if (n.nodeValue && /[\u0600-\u06FF\u0660-\u0669]/.test(n.nodeValue)) nodes.push(n); }
-  nodes.forEach(function (t) { t.nodeValue = fix(t.nodeValue); });
+  nodes.forEach(function (t) { if (t.__ar === undefined) t.__ar = t.nodeValue; t.nodeValue = fix(t.nodeValue); });
   Array.prototype.forEach.call(document.querySelectorAll('[placeholder],[title],[aria-label]'), function (e) {
     ['placeholder', 'title', 'aria-label'].forEach(function (at) {
       var v = e.getAttribute(at);

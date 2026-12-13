@@ -291,6 +291,7 @@ function answer(pick) {
     QZ.i++;
     if (QZ.i >= QZ.ids.length) finishQuiz(); else drawQuestion();
   });
+  localizeDOM();
 }
 function finishQuiz() {
   var secs = Math.round((Date.now() - QZ.t0) / 1000);

@@ -6,9 +6,18 @@
   <language>ar</language>
   <description>حكايات التاريخ بصوت مسموع: حلقات من موقع التاريخ يروي، كل حلقة مبنية على حكاية موثّقة بمصادرها.</description>
   <itunes:author>التاريخ يروي</itunes:author>
+  <itunes:owner>
+    <itunes:name>رواق/التاريخ يروي</itunes:name>
+    <itunes:email>elsayedi870@icloud.com</itunes:email>
+  </itunes:owner>
+  <image>
+    <url>https://elsayed1334.github.io/tarikh-yarwi/icons/podcast-cover.jpg</url>
+    <title>التاريخ يروي</title>
+    <link>https://elsayed1334.github.io/tarikh-yarwi/</link>
+  </image>
   <itunes:summary>حكايات التاريخ بصوت مسموع، بمصادر مذكورة لكل معلومة.</itunes:summary>
   <itunes:type>episodic</itunes:type>
-  <itunes:image href="https://elsayed1334.github.io/tarikh-yarwi/icons/icon-512.png"/>
+  <itunes:image href="https://elsayed1334.github.io/tarikh-yarwi/icons/podcast-cover.jpg"/>
   <itunes:category text="History"/>
   <itunes:explicit>false</itunes:explicit>
   <copyright>التاريخ يروي</copyright>

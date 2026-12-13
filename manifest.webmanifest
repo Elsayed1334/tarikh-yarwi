@@ -1,0 +1,23 @@
+{
+  "name": "التاريخ يروي — قصص الماضي بروح الحاضر",
+  "short_name": "التاريخ يروي",
+  "description": "حكايات موثقة من تاريخ العالم: لكل معلومة مصدر، وتفريق واضح بين المؤكد والرواية الشعبية. تحدٍّ بين الزوار وأسئلة بالتاريخ.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0b09",
+  "theme_color": "#0d0b09",
+  "categories": ["education", "books", "history"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "تحدي اليوم", "short_name": "تحدي اليوم", "url": "./index.html#/daily" },
+    { "name": "أسئلة بالتاريخ", "short_name": "الأسئلة", "url": "./index.html#/bank" }
+  ]
+}

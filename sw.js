@@ -1,0 +1,38 @@
+/* التاريخ يروي — service worker */
+var V = 'ty-v1.0.0';
+var SHELL = [
+  './', './index.html', './style.css', './app.js', './mp.js', './manifest.webmanifest',
+  './data/s1.js', './data/s2.js', './data/s3.js', './data/s4.js', './data/s5.js',
+  './data/s6.js', './data/s7.js', './data/s8.js', './data/s9.js', './data/s10.js',
+  './icons/icon-192.png', './icons/icon-512.png', './icons/logo-hero.jpg',
+  './fonts/cairo-400.woff2', './fonts/cairo-700.woff2', './fonts/Amiri-Bold.ttf'
+];
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(V).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
+});
+
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (ks) {
+    return Promise.all(ks.filter(function (k) { return k !== V; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+
+self.addEventListener('fetch', function (e) {
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+  if (url.origin !== location.origin) return; // let Firebase calls go to the network
+  e.respondWith(
+    caches.match(req).then(function (hit) {
+      var net = fetch(req).then(function (res) {
+        if (res && res.ok) { var cp = res.clone(); caches.open(V).then(function (c) { c.put(req, cp); }); }
+        return res;
+      }).catch(function () {
+        if (req.mode === 'navigate') return caches.match('./index.html');
+        return hit;
+      });
+      return hit || net;
+    })
+  );
+});

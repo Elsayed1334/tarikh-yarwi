@@ -79,11 +79,14 @@ function parseHashQuery() {
 
 /* ---------- art + cards ---------- */
 function card(st, withArt) {
-  var folk = st.folk ? '<span class="chip warn" style="font-size:.66rem;padding:1px 7px">رواية شعبية</span>' : '';
+  var en = (window.STORY_EN || {})[st.id];
+  var title = (LANG === 'en' && en && en.t) ? en.t : st.t;
+  var folk = st.folk ? '<span class="chip warn" style="font-size:.66rem;padding:1px 7px">' + T('رواية شعبية') + '</span>' : '';
+  var read = LANG === 'en' ? (st.read + ' min read') : (num(st.read) + ' دقائق قراءة');
   return '<a class="card" href="#/story/' + st.id + '">' +
     (withArt ? '<div class="art ' + st.cat + '"></div>' : '') +
-    '<b>' + esc(st.t) + '</b>' +
-    '<div class="meta"><em>' + esc(catName(st.cat)) + '</em><span>' + esc(T(st.era)) + '</span><span>' + num(st.read) + ' دقائق قراءة</span>' + folk + '</div>' +
+    '<b>' + esc(title) + '</b>' +
+    '<div class="meta"><em>' + esc(catName(st.cat)) + '</em><span>' + esc(T(st.era)) + '</span><span>' + read + '</span>' + folk + '</div>' +
     '</a>';
 }
 
@@ -602,11 +605,15 @@ function locQ(qid, q) {
 
 function localizeDOM() {
   if (LANG !== 'en' || !window.UI_EN) return;
-  var keys = Object.keys(window.UI_EN).sort(function (x, y) { return y.length - x.length; });
+  var keys = Object.keys(window.UI_EN).filter(function (k) {
+    return k.length >= 4 || k.charAt(0) === ' ' || k.charAt(k.length - 1) === ' ';
+  }).sort(function (x, y) { return y.length - x.length; });
   function fix(txt) {
     for (var i = 0; i < keys.length; i++) {
       if (txt.indexOf(keys[i]) >= 0) txt = txt.split(keys[i]).join(window.UI_EN[keys[i]]);
     }
+    txt = txt.replace(/\u061F/g, '?');
+    txt = txt.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
     return txt;
   }
   var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);

@@ -15,7 +15,7 @@ var CATS = [
   { id: 'ikhtiraat', n: 'اكتشافات واختراعات',  d: 'كيف غيّرت الأدوات والأفكار حياة الناس.',                      sub: true  }
 ];
 var CATMAP = {}; CATS.forEach(function (c) { CATMAP[c.id] = c; });
-function catName(id) { return (CATMAP[id] || {}).n || 'حكايات'; }
+function catName(id) { return T((CATMAP[id] || {}).n || 'حكايات'); }
 
 /* ---------- question index ---------- */
 var QUESTIONS = [], QMAP = {};
@@ -83,7 +83,7 @@ function card(st, withArt) {
   return '<a class="card" href="#/story/' + st.id + '">' +
     (withArt ? '<div class="art ' + st.cat + '"></div>' : '') +
     '<b>' + esc(st.t) + '</b>' +
-    '<div class="meta"><em>' + esc(catName(st.cat)) + '</em><span>' + esc(st.era) + '</span><span>' + num(st.read) + ' دقائق قراءة</span>' + folk + '</div>' +
+    '<div class="meta"><em>' + esc(catName(st.cat)) + '</em><span>' + esc(T(st.era)) + '</span><span>' + num(st.read) + ' دقائق قراءة</span>' + folk + '</div>' +
     '</a>';
 }
 
@@ -103,6 +103,7 @@ function render(html, after) {
   app.innerHTML = html;
   window.scrollTo(0, 0);
   syncTabs();
+  localizeDOM();
   if (after) after();
 }
 
@@ -162,7 +163,7 @@ function viewCats() {
     }).join('') + '</div>';
   }
   render('<h1>الأقسام</h1><p class="muted small">ثمانية أقسام: أربعة رئيسية وأربعة فرعية.</p>' +
-    block(main, 'الأقسام الرئيسية') + block(sub, 'أقسام فرعية'));
+    block(main, T('الأقسام الرئيسية')) + block(sub, T('أقسام فرعية')));
 }
 
 function viewCat(id) {
@@ -176,7 +177,8 @@ function viewCat(id) {
 }
 
 function viewStory(id) {
-  var st = SMAP[id]; if (!st) return render('<div class="empty">الحكاية غير موجودة.</div>');
+  var raw = SMAP[id]; if (!raw) return render('<div class="empty">' + T(T('الحكاية غير موجودة.')) + '</div>');
+  var L2 = locStory(raw); var st = L2.st;
   var idx = S.indexOf(st), prev = S[idx - 1], next = S[idx + 1];
   var known = st.known || { yes: [], no: [] };
   var folk = st.folk ? '<span class="chip warn">رواية شعبية — غير مؤكدة تاريخيًا</span>' : '<span class="chip ok">مبنية على مصادر</span>';
@@ -186,7 +188,7 @@ function viewStory(id) {
   var src = (st.src || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
   var tags = (st.tags || []).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('');
   render('<article class="story">' +
-    '<div class="chips" style="margin-bottom:2px"><span class="chip gold">' + esc(catName(st.cat)) + '</span><span class="chip">' + esc(st.era) + '</span><span class="chip">' + st.read + ' دقائق</span>' + folk + '</div>' +
+    '<div class="chips" style="margin-bottom:2px"><span class="chip gold">' + esc(catName(st.cat)) + '</span><span class="chip">' + esc(T(st.era)) + '</span><span class="chip">' + st.read + ' دقائق</span>' + folk + '</div>' +
     '<h1>' + esc(st.t) + '</h1>' +
     '<p class="lead">' + esc(st.intro) + '</p>' +
     '<div class="story-body">' + body + '</div>' +
@@ -213,7 +215,7 @@ function viewStory(id) {
 function share(title, text) {
   var url = location.href;
   if (navigator.share) { navigator.share({ title: title, text: text, url: url }).catch(function () {}); return; }
-  copy(url); toast('تم نسخ الرابط');
+  copy(url); toast(T('تم نسخ الرابط'));
 }
 function copy(t) {
   if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).catch(function () {}); return; }
@@ -230,7 +232,7 @@ function viewSearch(q) {
   render('<h1>البحث</h1>' +
     '<form class="searchbar" id="sf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
     '<input id="sq" type="search" value="' + esc(q) + '" placeholder="اكتب كلمة: صلاح الدين، الأندلس، طاعون" aria-label="بحث"></form>' +
-    (q ? '<p class="small muted" style="margin-top:12px">' + (res.length ? res.length + ' نتيجة' : 'لا نتائج مطابقة') + '</p>' : '<p class="small muted" style="margin-top:12px">اكتب كلمة للبحث في ' + S.length + ' حكاية.</p>') +
+    (q ? '<p class="small muted" style="margin-top:12px">' + (res.length ? res.length + ' نتيجة' : T('لا نتائج مطابقة')) + '</p>' : '<p class="small muted" style="margin-top:12px">اكتب كلمة للبحث في ' + S.length + ' حكاية.</p>') +
     '<div class="list">' + res.map(function (s) { return card(s); }).join('') + '</div>', function () {
       var f = document.getElementById('sf'), i = document.getElementById('sq');
       f.addEventListener('submit', function (e) { e.preventDefault(); location.hash = '#/search/' + encodeURIComponent(i.value.trim()); });
@@ -250,12 +252,12 @@ function viewQuizRun() {
   drawQuestion();
 }
 function drawQuestion() {
-  var q = QMAP[QZ.ids[QZ.i]];
+  var q0 = QMAP[QZ.ids[QZ.i]]; var q = locQ(QZ.ids[QZ.i], q0);
   if (!q) return finishQuiz();
   QZ.locked = false;
   var pct = Math.round(QZ.i / QZ.ids.length * 100);
   document.getElementById('quizwrap').innerHTML =
-    '<div class="quiz-top"><span class="small muted">سؤال ' + num(QZ.i + 1) + ' من ' + num(QZ.ids.length) + '</span>' +
+    '<div class="quiz-top"><span class="small muted">سؤال ' + num(QZ.i + 1) + T(' من ') + num(QZ.ids.length) + '</span>' +
     '<span class="small" id="qtime" style="color:var(--gold)">' + num(30) + '</span></div>' +
     '<div class="progress"><i style="width:' + pct + '%"></i></div>' +
     '<p class="qtext">' + esc(q.q) + '</p>' +
@@ -274,7 +276,7 @@ function drawQuestion() {
 function answer(pick) {
   if (QZ.locked) return;
   QZ.locked = true; stopTimers();
-  var q = QMAP[QZ.ids[QZ.i]];
+  var q = locQ(QZ.ids[QZ.i], QMAP[QZ.ids[QZ.i]]);
   var btns = document.querySelectorAll('#opts .opt');
   Array.prototype.forEach.call(btns, function (b) { b.disabled = true; });
   if (pick === q.c) QZ.right++;
@@ -283,7 +285,7 @@ function answer(pick) {
   var fb = document.getElementById('fb');
   fb.innerHTML = '<div class="feedback">' + (pick === q.c ? '<b style="color:#a9d8b4">إجابة صحيحة.</b> ' : (pick < 0 ? '<b style="color:#f0c98b">انتهى الوقت.</b> ' : '<b style="color:#f0c98b">الإجابة الصحيحة: ' + esc(q.o[q.c]) + '.</b> ')) +
     esc(q.s || '') + '</div>' +
-    '<div style="margin-top:14px"><button class="btn primary block" id="nextQ">' + (QZ.i + 1 < QZ.ids.length ? 'السؤال التالي' : 'عرض النتيجة') + '</button></div>';
+    '<div style="margin-top:14px"><button class="btn primary block" id="nextQ">' + (QZ.i + 1 < QZ.ids.length ? T('السؤال التالي') : T('عرض النتيجة')) + '</button></div>';
   document.getElementById('nextQ').addEventListener('click', function () {
     QZ.i++;
     if (QZ.i >= QZ.ids.length) finishQuiz(); else drawQuestion();
@@ -331,8 +333,8 @@ function finishDuel(score, total, secs, extra) {
   var link = siteUrl() + '#/duel/' + code + '?s=' + score + '&t=' + secs + '&n=' + encodeURIComponent(me);
   var compare = '';
   if (opp) {
-    var verdict = opp.s > score ? 'نتيجة صديقك أعلى هذه المرة.' : (score > opp.s ? 'فزت في التحدي.' : (secs <= opp.t ? 'تعادل في النقاط، وأنت أسرع.' : 'تعادل في النقاط، وصديقك أسرع.'));
-    compare = '<div class="versus">' + playerBox(me, { s: score, t: secs }, 'أنت') + '<div class="vs">ضد</div>' + playerBox(opp.n, opp) + '</div>' +
+    var verdict = opp.s > score ? T('نتيجة صديقك أعلى هذه المرة.') : (score > opp.s ? T('فزت في التحدي.') : (secs <= opp.t ? T('تعادل في النقاط، وأنت أسرع.') : T('تعادل في النقاط، وصديقك أسرع.')));
+    compare = '<div class="versus">' + playerBox(me, { s: score, t: secs }, T('أنت')) + '<div class="vs">ضد</div>' + playerBox(opp.n, opp) + '</div>' +
       '<p class="center" style="font-size:1.02rem">' + verdict + '</p>';
   }
   render('<h1>نتيجة التحدي</h1><div class="score-big">' + num(score) + ' / ' + num(total) + '</div>' +
@@ -344,7 +346,7 @@ function finishDuel(score, total, secs, extra) {
       document.getElementById('shareResult').addEventListener('click', function () {
         share('تحدي التاريخ يروي', 'كود التحدي ' + code + ' — نتيجتي ' + score + '/' + total + '. العب نفس الأسئلة: ' + link);
       });
-      document.getElementById('copyResult').addEventListener('click', function () { copy(link); toast('تم نسخ الرابط'); });
+      document.getElementById('copyResult').addEventListener('click', function () { copy(link); toast(T('تم نسخ الرابط')); });
     });
 }
 
@@ -378,7 +380,7 @@ function viewChallenge() {
   });
   document.getElementById('joinDuel').addEventListener('click', function () {
     var c = (document.getElementById('joinCode').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (c.length !== 6 || MP.seedFromCode(c) === null) return toast('الكود ٦ حروف أو أرقام');
+    if (c.length !== 6 || MP.seedFromCode(c) === null) return toast(T('الكود ٦ حروف أو أرقام'));
     location.hash = '#/duel/' + c;
   });
 }
@@ -393,7 +395,7 @@ function withName(cb) {
   sheet.hidden = false;
   document.getElementById('nameOk').addEventListener('click', function () {
     var v = (document.getElementById('nameIn').value || '').trim();
-    if (!v) return toast('اكتب اسمًا');
+    if (!v) return toast(T('اكتب اسمًا'));
     MP.setName(v); sheet.hidden = true; cb(v);
   });
   document.getElementById('nameIn').focus();
@@ -412,17 +414,17 @@ function viewDuel(code) {
   if (q.s !== undefined && q.s !== '') {
     var os = parseInt(q.s, 10); if (isNaN(os)) os = 0;
     var ot = parseInt(q.t, 10); if (isNaN(ot)) ot = 0;
-    opp = { s: Math.max(0, Math.min(10, os)), t: Math.max(0, ot), n: (q.n || 'صديقك').slice(0, 20) };
+    opp = { s: Math.max(0, Math.min(10, os)), t: Math.max(0, ot), n: (q.n || T('صديقك')).slice(0, 20) };
   }
   var ids = idsFromSeed(seed, 10);
   var html = '<h1>تحدي بكود</h1>' +
     '<p class="small muted">هذا الكود يحدد عشرة أسئلة بعينها. أي شخص يفتحه يلعب نفس الأسئلة.</p>' +
     '<div class="code">' + esc(code) + '</div>';
   if (opp) {
-    html += '<div class="versus">' + playerBox(opp.n, opp, 'صديقك') + '<div class="vs">ضد</div>' +
+    html += '<div class="versus">' + playerBox(opp.n, opp, T('صديقك')) + '<div class="vs">ضد</div>' +
       '<div class="player"><b>أنت</b><span>لم تلعب بعد</span></div></div>';
   }
-  html += '<div class="panel"><p class="small muted">' + (opp ? 'العب نفس الأسئلة العشرة وستظهر المقارنة بنتيجتك.' : 'ابدأ أسئلتك، أو أرسل الكود لصديقك ليبدأ هو.') + '</p>' +
+  html += '<div class="panel"><p class="small muted">' + (opp ? T('العب نفس الأسئلة العشرة وستظهر المقارنة بنتيجتك.') : T('ابدأ أسئلتك، أو أرسل الكود لصديقك ليبدأ هو.')) + '</p>' +
     '<button class="btn primary block" id="playNow">ابدأ أسئلتي (' + ids.length + ' أسئلة)</button>' +
     '<div style="height:8px"></div><button class="btn block" id="copyCode">انسخ الكود</button>' +
     '<div style="height:8px"></div><button class="btn block" id="shareCode">شارك الكود</button></div>' +
@@ -431,7 +433,7 @@ function viewDuel(code) {
     document.getElementById('playNow').addEventListener('click', function () {
       withName(function () { startQuiz(ids, 'duel', { code: code, opp: opp }); });
     });
-    document.getElementById('copyCode').addEventListener('click', function () { copy(code); toast('تم نسخ الكود'); });
+    document.getElementById('copyCode').addEventListener('click', function () { copy(code); toast(T('تم نسخ الكود')); });
     document.getElementById('shareCode').addEventListener('click', function () {
       share('تحدي التاريخ يروي', 'كود التحدي: ' + code + ' — العب نفس الأسئلة العشرة: ' + siteUrl() + '#/duel/' + code);
     });
@@ -457,7 +459,7 @@ function viewBoard() {
         return '<div class="row' + (i === 0 && t === 'day' ? ' top1' : '') + '"><div class="rk">' + (i + 1) + '</div>' +
           '<div class="nm">' + esc(r.label) + '</div><div class="sc">' + num(r.s) + '</div><div class="tm">' + fmtTime(r.t) + '</div></div>';
       }).join('') + '</div>' +
-        '<p class="small muted" style="margin-top:12px">' + (t === 'day' ? 'أفضل نتيجة لكل نوع تحدٍّ اليوم.' : 'أفضل نتيجة في كل يوم من آخر سبعة أيام.') + '</p>' +
+        '<p class="small muted" style="margin-top:12px">' + (t === 'day' ? T('أفضل نتيجة لكل نوع تحدٍّ اليوم.') : T('أفضل نتيجة في كل يوم من آخر سبعة أيام.')) + '</p>' +
         '<div class="share-row"><a class="btn block" href="#/challenge">شارك في التحدي</a></div>';
     }
     Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) {
@@ -552,9 +554,69 @@ function viewAbout() {
     '</section>' +
     '<p class="small muted center" style="margin-top:24px">التاريخ يروي · الإصدار ' + VERSION + ' · ' + S.length + ' حكاية و' + QUESTIONS.length + ' سؤالًا</p>', function () {
       Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
-        b.addEventListener('click', function () { copy(b.getAttribute('data-copy')); toast('تم النسخ'); });
+        b.addEventListener('click', function () { copy(b.getAttribute('data-copy')); toast(T('تم النسخ')); });
       });
     });
+}
+
+
+/* ---------- language ---------- */
+var LANG = 'ar';
+try { var _l = localStorage.getItem('ty_lang'); if (_l === 'en') LANG = 'en'; } catch (e) {}
+function T(s) { return (LANG === 'en' && window.UI_EN && window.UI_EN[s]) || s; }
+function setLang(l) {
+  LANG = l;
+  try { localStorage.setItem('ty_lang', l); } catch (e) {}
+  document.documentElement.setAttribute('lang', l === 'en' ? 'en' : 'ar');
+  document.documentElement.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl');
+  var b = document.getElementById('langLabel');
+  if (b) b.textContent = l === 'en' ? 'ع' : 'EN';
+  route();
+}
+function initLang() {
+  var b = document.getElementById('langBtn');
+  if (!b || b.__wired) return;
+  b.__wired = true;
+  b.addEventListener('click', function () { setLang(LANG === 'en' ? 'ar' : 'en'); });
+  document.documentElement.setAttribute('lang', LANG === 'en' ? 'en' : 'ar');
+  document.documentElement.setAttribute('dir', LANG === 'en' ? 'ltr' : 'rtl');
+  var l = document.getElementById('langLabel');
+  if (l) l.textContent = LANG === 'en' ? 'ع' : 'EN';
+}
+function locStory(st) {
+  if (LANG !== 'en') return { st: st, translated: true };
+  var e = (window.STORY_EN || {})[st.id];
+  if (!e) return { st: st, translated: false };
+  var o = Object.assign({}, st, { t: e.t || st.t, intro: e.intro || st.intro, body: e.body || st.body, known: e.known || st.known, tags: e.tags || st.tags });
+  return { st: o, translated: true };
+}
+function locQ(qid, q) {
+  if (LANG !== 'en') return q;
+  var e = (window.Q_EN || {})[qid];
+  if (!e) return q;
+  return Object.assign({}, q, { q: e.q || q.q, o: e.o || q.o, s: e.s || q.s });
+}
+
+
+function localizeDOM() {
+  if (LANG !== 'en' || !window.UI_EN) return;
+  var keys = Object.keys(window.UI_EN).sort(function (x, y) { return y.length - x.length; });
+  function fix(txt) {
+    for (var i = 0; i < keys.length; i++) {
+      if (txt.indexOf(keys[i]) >= 0) txt = txt.split(keys[i]).join(window.UI_EN[keys[i]]);
+    }
+    return txt;
+  }
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+  var nodes = [], n;
+  while ((n = w.nextNode())) { if (n.nodeValue && /[\u0600-\u06FF]/.test(n.nodeValue)) nodes.push(n); }
+  nodes.forEach(function (t) { t.nodeValue = fix(t.nodeValue); });
+  Array.prototype.forEach.call(document.querySelectorAll('[placeholder],[title],[aria-label]'), function (e) {
+    ['placeholder', 'title', 'aria-label'].forEach(function (at) {
+      var v = e.getAttribute(at);
+      if (v && /[\u0600-\u06FF]/.test(v)) e.setAttribute(at, fix(v));
+    });
+  });
 }
 
 /* ---------- theme ---------- */
@@ -570,7 +632,7 @@ function initThemeBtn() {
   b.addEventListener('click', function () {
     var isLight = document.documentElement.getAttribute('data-theme') === 'light';
     applyTheme(isLight ? 'dark' : 'light');
-    toast(isLight ? 'الوضع الليلي' : 'الوضع النهاري');
+    toast(isLight ? T('الوضع الليلي') : T('الوضع النهاري'));
   });
 }
 
@@ -586,7 +648,7 @@ function storyText(st) {
   L.push('');
   (st.body || []).forEach(function (p) { L.push(p); L.push(''); });
   var k = st.known || {};
-  L.push('ما الذي نعرفه فعلًا؟');
+  L.push(T('ما الذي نعرفه فعلًا؟'));
   L.push('مؤكد في المصادر:');
   (k.yes || []).forEach(function (x) { L.push('  - ' + x); });
   L.push('رواية شعبية أو غير مؤكدة:');
@@ -610,15 +672,15 @@ function saveText(filename, text) {
   } catch (e) { return false; }
 }
 function downloadStory(st) {
-  if (location.protocol === 'file:') { toast('الحكاية محفوظة داخل التطبيق وتُقرأ بدون إنترنت'); return; }
+  if (location.protocol === 'file:') { toast(T('الحكاية محفوظة داخل التطبيق وتُقرأ بدون إنترنت')); return; }
   var ok = saveText('tarikh-yarwi-' + st.id + '.txt', storyText(st));
-  toast(ok ? 'تم تحميل الحكاية' : 'تعذّر التحميل على هذا المتصفح');
+  toast(ok ? T('تم تحميل الحكاية') : T('تعذّر التحميل على هذا المتصفح'));
 }
 function downloadAll() {
-  if (location.protocol === 'file:') { toast('كل الحكايات محفوظة داخل التطبيق'); return; }
+  if (location.protocol === 'file:') { toast(T('كل الحكايات محفوظة داخل التطبيق')); return; }
   var txt = S.map(function (st) { return storyText(st) + '\n\n' + new Array(60).join('=') + '\n\n'; }).join('');
   var ok = saveText('tarikh-yarwi-all-stories.txt', 'التاريخ يروي — ' + num(S.length) + ' حكاية\n\n' + txt);
-  toast(ok ? 'جارٍ تحميل كل الحكايات' : 'تعذّر التحميل');
+  toast(ok ? T('جارٍ تحميل كل الحكايات') : T('تعذّر التحميل'));
 }
 
 /* ---------- router ---------- */
@@ -646,8 +708,8 @@ function route() {
 }
 
 window.addEventListener('hashchange', route);
-document.addEventListener('DOMContentLoaded', function () { initThemeBtn(); route(); });
-if (document.readyState !== 'loading') { initThemeBtn(); route(); }
+document.addEventListener('DOMContentLoaded', function () { initLang(); initThemeBtn(); route(); });
+if (document.readyState !== 'loading') { initLang(); initThemeBtn(); route(); }
 
 /* close sheet on backdrop */
 document.getElementById('sheet').addEventListener('click', function (e) {

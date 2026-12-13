@@ -1,0 +1,24 @@
+/* tarikh-yarwi - English sources for stories translated before the source pass (as01-is14) */
+window.STORY_EN_SRC = {
+  as06: ["Helaine Silverman, Cahuachi in the Ancient Nasca World, University of Iowa Press, 1993.", "UNESCO World Heritage Centre, «Lines and Geoglyphs of Nasca and Palpa».", "Maria Reiche, Mystery on the Desert, 1949 (later editions)."],
+  as11: ["Encyclopaedia Britannica, «Deir el-Bahri cache».", "Z. Hawass & A. Zink et al., study on the family of Ramesses III, BMJ, 2012.", "Egyptian Museum reports on the mummy known as the Unknown Man E (scholarly references, cited in Arabic sources as Susan Bickens)."],
+  as12: ["The Quran, Surat al-Fajr 6-8 and Surat al-Ahqaf 21-25.", "Yaqut al-Hamawi, Mujam al-Buldan (Dictionary of Countries), entry on Iram.", "Juris Zarins, archaeological reports on Shisr/Wubar, Oman; UNESCO «Land of Frankincense»."],
+  qa09: ["Kenneth A. Kitchen, Documentation for the Ancient Arabian Peninsula, 2000.", "UNESCO World Heritage Centre, «Land of Frankincense», and the Ma’rib files.", "Encyclopaedia Britannica, «Saba / Sheba»."],
+  qa12: ["Peter Green, Alexander of Macedon, 356-323 B.C.: A Historical Biography, University of California Press, 1991.", "Arrian, Anabasis of Alexander (modern translations).", "Encyclopaedia Britannica, «Alexander the Great»."],
+  qa13: ["Mary Beard, SPQR: A History of Ancient Rome, Profile Books, 2015.", "Encyclopaedia Britannica, «Roman Republic» and «Augustus».", "Michael Crawford, The Roman Republic, Harvard University Press, 1993."],
+  qa14: ["J. Lesley Fitton, Minoans, British Museum Press, 2002.", "Encyclopaedia Britannica, «Minoan civilization».", "Sturt Manning, «Eruption of Thera and Minoan chronology», archaeo-climatic studies."],
+  is01: ["Hugh Kennedy, The Prophet and the Age of the Caliphates, Routledge, 2004.", "Ibn Hisham, al-Sira al-Nabawiyya (from Ibn Ishaq).", "Al-Azraqi, Akhbar Makka wa ma Jaa fiha min al-Athar (Reports of Mecca and its Monuments)."],
+  is02: ["Ibn Hisham, al-Sira al-Nabawiyya (from Ibn Ishaq).", "Michael Lecker, The «Constitution of Medina»: Muhammad’s First Legal Document, Princeton, 2004.", "Fred Donner, Muhammad and the Believers, Harvard University Press, 2010."],
+  is03: ["Ibn Hisham, al-Sira al-Nabawiyya.", "W. Montgomery Watt, Muhammad at Medina, Oxford University Press, 1956.", "Encyclopaedia of Islam, 2nd ed., «Badr»."],
+  is04: ["Ibn Hisham, al-Sira al-Nabawiyya.", "W. Montgomery Watt, Muhammad at Medina, Oxford University Press, 1956.", "Encyclopaedia of Islam, 2nd ed., «al-Hudaybiyya»."],
+  is05: ["Muhammad ibn Jarir al-Tabari, Tarikh al-Rusul wa-l-Muluk (History of the Prophets and Kings).", "Hugh Kennedy, The Prophet and the Age of the Caliphates, Routledge, 2004.", "Elias Shoufani, Al-Riddah and the Muslim Conquest of Arabia, University of Toronto Press, 1973."],
+  is06: ["Hugh Kennedy, The Great Arab Conquests, Da Capo Press, 2007.", "Al-Tabari, Tarikh al-Rusul wa-l-Muluk (History of the Prophets and Kings).", "Walter Kaegi, Byzantium and the Early Islamic Conquests, Cambridge University Press, 1992."],
+  is07: ["Al-Baladhuri, Futuh al-Buldan (The Conquests of the Lands).", "Al-Tabari, Tarikh al-Rusul wa-l-Muluk (History of the Prophets and Kings).", "Milka Levy-Rubin, Non-Muslims in the Early Islamic Empire: From Surrender to Coexistence, Cambridge University Press, 2011."],
+  is08: ["Al-Tabari, Tarikh al-Rusul wa-l-Muluk (History of the Prophets and Kings).", "Abu Abd Allah al-Zanjani, Tarikh al-Quran (a reference in Quranic sciences).", "François Déroche, Qur’ans of the Umayyads: A First Overview, Brill, 2014."],
+  is09: ["Al-Tabari, Tarikh al-Rusul wa-l-Muluk (events of 35-40 AH).", "Hugh Kennedy, The Prophet and the Age of the Caliphates, Routledge, 2004.", "Chase F. Robinson, Islamic Historiography, Cambridge University Press, 2003."],
+  is10: ["Al-Tabari, Tarikh al-Rusul wa-l-Muluk (History of the Prophets and Kings).", "Hugh Kennedy, The Prophet and the Age of the Caliphates, Routledge, 2004.", "Encyclopaedia of Islam, 2nd ed., «Muʿāwiya»."],
+  is11: ["Al-Tabari, Tarikh al-Rusul wa-l-Muluk (History of the Prophets and Kings).", "Chase F. Robinson, Abd al-Malik, Oneworld, 2005.", "Stefan Heidemann, «The Evolving Representation of the Early Islamic Empire and its Religion on Coin Imagery», 2010."],
+  is13: ["Al-Tabari, Tarikh al-Rusul wa-l-Muluk (History of the Prophets and Kings).", "Ibn Kathir, al-Bidaya wa-l-Nihaya (The Beginning and the End).", "Encyclopaedia of Islam, 2nd ed., «ʿUmar b. ʿAbd al-ʿAzīz»."],
+  is14: ["Al-Tabari, Tarikh al-Rusul wa-l-Muluk (History of the Prophets and Kings).", "Hugh Kennedy, When Baghdad Ruled the Muslim World, Da Capo Press, 2005.", "Jacob Lassner, The Shaping of ʿAbbasid Rule, Princeton University Press, 1980."],
+};
+(function(){var S=window.STORY_EN||{},R=window.STORY_EN_SRC||{};for(var k in R){if(S[k])S[k].src=R[k];}})();

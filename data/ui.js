@@ -54,7 +54,7 @@ window.UI_EN = {
   ' من ': ' of ',
   'السؤال التالي': 'Next question',
   'عرض النتيجة': 'See result',
-  'إجابة صحيحة.': 'Correct answer.',
+  'إجابة صحيحة.': 'Correct!',
   'انتهى الوقت.': 'Time is up.',
   'الإجابة الصحيحة: ': 'Correct answer: ',
   'نتيجة التحدي': 'Challenge result',

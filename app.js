@@ -589,7 +589,7 @@ function locStory(st) {
   if (LANG !== 'en') return { st: st, translated: true };
   var e = (window.STORY_EN || {})[st.id];
   if (!e) return { st: st, translated: false };
-  var o = Object.assign({}, st, { t: e.t || st.t, intro: e.intro || st.intro, body: e.body || st.body, known: e.known || st.known, tags: e.tags || st.tags });
+  var o = Object.assign({}, st, { t: e.t || st.t, intro: e.intro || st.intro, body: e.body || st.body, known: e.known || st.known, tags: e.tags || st.tags, src: e.src || st.src });
   return { st: o, translated: true };
 }
 function locQ(qid, q) {

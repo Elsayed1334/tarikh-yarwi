@@ -93,7 +93,7 @@ function card(st, withArt) {
 /* ---------- top-level chrome ---------- */
 function syncTabs() {
   var path = (location.hash || '#/').replace('#/', '').split('/')[0] || 'home';
-  var map = { '': 'home', 'cats': 'cats', 'cat': 'cats', 'story': 'cats', 'search': 'cats', 'challenge': 'challenge', 'daily': 'challenge', 'duel': 'challenge', 'board': 'board', 'bank': 'cats', 'podcast': 'podcast', 'about': 'home' };
+  var map = { '': 'home', 'cats': 'cats', 'cat': 'cats', 'story': 'cats', 'search': 'cats', 'challenge': 'challenge', 'daily': 'challenge', 'duel': 'challenge', 'board': 'board', 'bank': 'cats', 'podcast': 'podcast', 'kings': 'cats', 'dynasty': 'cats', 'king': 'cats', 'wars': 'cats', 'war': 'cats', 'civs': 'cats', 'civ': 'cats', 'about': 'home' };
   var on = map[path] || 'home';
   Array.prototype.forEach.call(document.querySelectorAll('.tabbar a'), function (a) {
     a.classList.toggle('on', a.getAttribute('data-tab') === on);
@@ -128,6 +128,8 @@ function viewHome() {
       '<input id="hq" type="search" placeholder="ابحث عن حكاية أو شخصية أو معركة" aria-label="بحث"></form>' +
     '</section>' +
     '<section class="quick">' +
+      '<a class="q" href="#/kings">' + T('الملوك') + '</a><a class="q" href="#/wars">' + T('الحروب') + '</a><a class="q" href="#/civs">' + T('الحضارات') + '</a>' +
+      
       '<a class="qbtn primary" href="#/challenge">تحدَّ صديقًا<small>كود من ٦ حروف</small></a>' +
       '<a class="qbtn" href="#/daily">تحدي اليوم<small>نفس الأسئلة للجميع</small></a>' +
       '<a class="qbtn" href="#/bank">أسئلة بالتاريخ<small>' + num(QUESTIONS.length) + ' سؤالًا بمصادرها</small></a>' +
@@ -165,8 +167,14 @@ function viewCats() {
       return '<a class="cat-card" href="#/cat/' + c.id + '"><div class="art ' + c.id + '"></div><b>' + esc(c.n) + '</b><span>' + num(n) + ' حكاية</span></a>';
     }).join('') + '</div>';
   }
-  render('<h1>الأقسام</h1><p class="muted small">ثمانية أقسام: أربعة رئيسية وأربعة فرعية.</p>' +
-    block(main, T('الأقسام الرئيسية')) + block(sub, T('أقسام فرعية')));
+  var enc = '<div class="section-head"><h2>' + T('الموسوعات') + '</h2></div>' +
+    '<div class="cats">' +
+      '<a class="cat-card" href="#/kings"><b>' + T('الملوك والسلالات') + '</b><span>' + num((window.KINGS || []).length) + ' ' + T('ملك') + ' · ' + num((window.DYNASTIES || []).length) + ' ' + T('سلالة') + '</span></a>' +
+      '<a class="cat-card" href="#/wars"><b>' + T('ملف الحروب') + '</b><span>' + num((window.WARS || []).length) + ' ' + T('حرب') + '</span></a>' +
+      '<a class="cat-card" href="#/civs"><b>' + T('الحضارات') + '</b><span>' + num((window.CIVS || []).length) + ' ' + T('حضارة') + '</span></a>' +
+    '</div>';
+  render('<h1>' + T('الأقسام') + '</h1><p class="muted small">' + T('ثمانية أقسام للحكايات، وثلاث موسوعات: الملوك والحروب والحضارات.') + '</p>' +
+    block(main, T('الأقسام الرئيسية')) + block(sub, T('أقسام فرعية')) + enc);
 }
 
 function viewCat(id) {
@@ -234,15 +242,38 @@ function copy(t) {
 
 function viewSearch(q) {
   q = (q || '').trim();
+  function hit(qq, hay) { return qq.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; }); }
+  var qq = q.toLowerCase();
   var res = q ? S.filter(function (s) {
     var hay = [s.t, s.intro, (s.tags || []).join(' '), catName(s.cat), (s.body || []).join(' ')].join(' ').toLowerCase();
-    return q.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+    return hit(qq, hay);
+  }) : [];
+  var resK = q ? (window.KINGS || []).filter(function (k) {
+    var hay = [L(k.name), L(k.intro), LA(k.tags).join(' '), L(k.reign), L(k.place), LA(k.body).join(' ')].join(' ').toLowerCase();
+    return hit(qq, hay);
+  }) : [];
+  var resW = q ? (window.WARS || []).filter(function (w) {
+    var hay = [L(w.name), L(w.years), L(w.place), LA(w.parties).join(' '), L(w.cause), L(w.result), LA(w.body).join(' ')].join(' ').toLowerCase();
+    return hit(qq, hay);
+  }) : [];
+  var resC = q ? (window.CIVS || []).filter(function (c) {
+    var hay = [L(c.name), L(c.intro), L(c.rise), L(c.fall), LA(c.achievements).join(' '), LA(c.tags).join(' ')].join(' ').toLowerCase();
+    return hit(qq, hay);
   }) : [];
   render('<h1>البحث</h1>' +
     '<form class="searchbar" id="sf"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
     '<input id="sq" type="search" value="' + esc(q) + '" placeholder="اكتب كلمة: صلاح الدين، الأندلس، طاعون" aria-label="بحث"></form>' +
     (q ? '<p class="small muted" style="margin-top:12px">' + (res.length ? res.length + ' نتيجة' : T('لا نتائج مطابقة')) + '</p>' : '<p class="small muted" style="margin-top:12px">اكتب كلمة للبحث في ' + S.length + ' حكاية.</p>') +
-    '<div class="list">' + res.map(function (s) { return card(s); }).join('') + '</div>', function () {
+    '<div class="list">' + res.map(function (s) { return card(s); }).join('') + '</div>' +
+    (resK.length ? '<div class="section-head"><h2>' + T('ملوك') + '</h2></div><div class="list">' + resK.map(function (k) {
+      return '<a class="card" href="#/king/' + k.id + '"><b>' + esc(L(k.name)) + '</b><div class="meta"><em>' + esc(L(k.reign)) + '</em><span>' + esc(L(k.place)) + '</span></div></a>';
+    }).join('') + '</div>' : '') +
+    (resW.length ? '<div class="section-head"><h2>' + T('حروب') + '</h2></div><div class="list">' + resW.map(function (w) {
+      return '<a class="card" href="#/war/' + w.id + '"><b>' + esc(L(w.name)) + '</b><div class="meta"><em>' + esc(L(w.years)) + '</em><span>' + esc(L(w.place)) + '</span></div></a>';
+    }).join('') + '</div>' : '') +
+    (resC.length ? '<div class="section-head"><h2>' + T('حضارات') + '</h2></div><div class="list">' + resC.map(function (c) {
+      return '<a class="card" href="#/civ/' + c.id + '"><b>' + esc(L(c.name)) + '</b><div class="meta"><em>' + esc(L(c.span)) + '</em><span>' + esc(L(c.region)) + '</span></div></a>';
+    }).join('') + '</div>' : ''), function () {
       var f = document.getElementById('sf'), i = document.getElementById('sq');
       f.addEventListener('submit', function (e) { e.preventDefault(); location.hash = '#/search/' + encodeURIComponent(i.value.trim()); });
       i.focus();
@@ -542,6 +573,128 @@ function viewDownload() {
 }
 
 /* ---------- about ---------- */
+/* ---------- موسوعات: الملوك والحروب والحضارات ---------- */
+function L(o) { if (o && typeof o === 'object' && !Array.isArray(o)) return (LANG === 'en' ? (o.en || o.ar) : (o.ar || o.en)); return o; }
+function LA(o) { if (o && typeof o === 'object' && !Array.isArray(o)) return (LANG === 'en' ? (o.en || o.ar || []) : (o.ar || o.en || [])); return o || []; }
+function kingById(id) { return (window.KINGS || []).filter(function (k) { return k.id === id; })[0]; }
+function warById(id) { return (window.WARS || []).filter(function (k) { return k.id === id; })[0]; }
+function civById(id) { return (window.CIVS || []).filter(function (k) { return k.id === id; })[0]; }
+function dynById(id) { return (window.DYNASTIES || []).filter(function (k) { return k.id === id; })[0]; }
+
+function knownBlock(k) {
+  var yes = LA(k.known && { ar: k.known.ar && k.known.ar.yes, en: k.known.en && k.known.en.yes });
+  var no = LA(k.known && { ar: k.known.ar && k.known.ar.no, en: k.known.en && k.known.en.no });
+  return '<section class="known"><h2>' + T('ما الذي نعرفه فعلًا؟') + '</h2><div class="known-grid">' +
+    '<div class="known-box known-yes"><h3>✓ ' + T('مؤكد في المصادر') + '</h3><ul>' + yes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+    '<div class="known-box known-no"><h3>؟ ' + T('رواية شعبية أو غير مؤكدة') + '</h3><ul>' + (no.length ? no.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') : '<li>' + T('لا توجد روايات شعبية مؤثرة في هذه المادة.') + '</li>') + '</ul></div></div></section>';
+}
+function srcBlock(k) {
+  var list = LA(k.src);
+  return '<section class="sources"><h2>' + T('المصادر') + '</h2><ol>' + list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+    '<p class="small muted">' + T('الاستشهاد هنا بالعمل نفسه (مؤلف وعنوان وسنة)، لا بأرقام صفحات مُدّعاة.') + '</p></section>';
+}
+function tagsBlock(k) {
+  var t = LA(k.tags);
+  return t.length ? '<div class="chips">' + t.map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('') + '</div>' : '';
+}
+function bodyBlock(k) {
+  return LA(k.body).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+}
+
+function viewKings() {
+  var dyns = window.DYNASTIES || [];
+  var cards = dyns.map(function (d) {
+    var n = (window.KINGS || []).filter(function (k) { return k.dyn === d.id; }).length;
+    return '<a class="cat-card" href="#/dynasty/' + d.id + '">' +
+      '<b>' + esc(L(d)) + '</b><span>' + esc(L(d.span)) + '</span>' +
+      '<span class="small muted">' + (n ? num(n) + ' ' + T('ملك في الموسوعة') : T('قيد الإضافة')) + '</span></a>';
+  }).join('');
+  render('<h1>' + T('الملوك والسلالات') + '</h1>' +
+    '<p class="muted small">' + T('ملف لكل سلالة أو حقبة، وحكاية لكل ملك مهم: ما فعله، وما نعرفه عنه فعلًا، ومصادره.') + '</p>' +
+    '<div class="chips"><span class="chip gold">' + num((window.KINGS || []).length) + ' ' + T('ملك') + '</span><span class="chip">' + num(dyns.length) + ' ' + T('سلالة') + '</span></div>' +
+    '<div class="grid2" style="margin-top:14px">' + cards + '</div>');
+}
+
+function viewDynasty(id) {
+  var d = dynById(id); if (!d) return render('<div class="empty">' + T('السلالة غير موجودة.') + '</div>');
+  var list = (window.KINGS || []).filter(function (k) { return k.dyn === id; });
+  var cards = list.map(function (k) {
+    return '<a class="card" href="#/king/' + k.id + '"><b>' + esc(L(k.name)) + '</b>' +
+      '<div class="meta"><em>' + esc(L(k.reign)) + '</em><span>' + esc(L(k.place)) + '</span></div></a>';
+  }).join('');
+  render('<h1>' + esc(L(d)) + '</h1><p class="muted small">' + esc(L(d.span)) + ' · ' + esc(L(d.region)) + '</p>' +
+    '<div class="chips"><span class="chip gold">' + num(list.length) + ' ' + T('ملك') + '</span></div>' +
+    (list.length ? '<div class="list" style="margin-top:14px">' + cards + '</div>' : '<div class="empty">' + T('الملوك في هذه السلالة قيد الإضافة.') + '</div>'));
+}
+
+function viewKing(id) {
+  var k = kingById(id); if (!k) return render('<div class="empty">' + T('الملك غير موجود.') + '</div>');
+  var d = dynById(k.dyn);
+  render('<article class="story">' +
+    '<div class="chips"><a class="chip gold" href="#/dynasty/' + k.dyn + '">' + esc(L(d)) + '</a>' +
+      '<span class="chip">' + esc(L(k.reign)) + '</span><span class="chip">' + esc(L(k.place)) + '</span></div>' +
+    '<h1>' + esc(L(k.name)) + '</h1>' +
+    '<p class="lead">' + esc(L(k.intro)) + '</p>' +
+    '<div class="story-body">' + bodyBlock(k) + '</div>' +
+    knownBlock(k) + srcBlock(k) + tagsBlock(k) + '</article>');
+}
+
+function viewWars() {
+  var list = window.WARS || [];
+  var cards = list.map(function (w) {
+    return '<a class="card" href="#/war/' + w.id + '"><b>' + esc(L(w.name)) + '</b>' +
+      '<div class="meta"><em>' + esc(L(w.years)) + '</em><span>' + esc(L(w.place)) + '</span></div></a>';
+  }).join('');
+  render('<h1>' + T('ملف الحروب') + '</h1>' +
+    '<p class="muted small">' + T('لكل حرب كبرى: الأطراف، والسنة، والسبب، والنتيجة، والمكان.') + '</p>' +
+    '<div class="chips"><span class="chip gold">' + num(list.length) + ' ' + T('حرب') + '</span></div>' +
+    '<div class="list" style="margin-top:14px">' + cards + '</div>');
+}
+
+function viewWar(id) {
+  var w = warById(id); if (!w) return render('<div class="empty">' + T('الحرب غير موجودة.') + '</div>');
+  var parties = LA(w.parties).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+  var facts = '<div class="facts">' +
+    '<div><span>' + T('السنة') + '</span><b>' + esc(L(w.years)) + '</b></div>' +
+    '<div><span>' + T('المكان') + '</span><b>' + esc(L(w.place)) + '</b></div>' +
+    '<div><span>' + T('الأطراف') + '</span><ul>' + parties + '</ul></div>' +
+    '<div><span>' + T('السبب') + '</span><b>' + esc(L(w.cause)) + '</b></div>' +
+    '<div><span>' + T('النتيجة') + '</span><b>' + esc(L(w.result)) + '</b></div>' +
+    '</div>';
+  render('<article class="story">' +
+    '<div class="chips"><span class="chip gold">' + T('حرب') + '</span><span class="chip">' + esc(L(w.years)) + '</span></div>' +
+    '<h1>' + esc(L(w.name)) + '</h1>' + facts +
+    '<div class="story-body">' + bodyBlock(w) + '</div>' +
+    knownBlock(w) + srcBlock(w) + tagsBlock(w) + '</article>');
+}
+
+function viewCivs() {
+  var list = window.CIVS || [];
+  var cards = list.map(function (c) {
+    return '<a class="card" href="#/civ/' + c.id + '"><b>' + esc(L(c.name)) + '</b>' +
+      '<div class="meta"><em>' + esc(L(c.span)) + '</em><span>' + esc(L(c.region)) + '</span></div></a>';
+  }).join('');
+  render('<h1>' + T('الحضارات') + '</h1>' +
+    '<p class="muted small">' + T('لكل حضارة: النشأة، والإنجازات، والسقوط.') + '</p>' +
+    '<div class="chips"><span class="chip gold">' + num(list.length) + ' ' + T('حضارة') + '</span></div>' +
+    '<div class="list" style="margin-top:14px">' + cards + '</div>');
+}
+
+function viewCiv(id) {
+  var c = civById(id); if (!c) return render('<div class="empty">' + T('الحضارة غير موجودة.') + '</div>');
+  var ach = LA(c.achievements).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+  render('<article class="story">' +
+    '<div class="chips"><span class="chip gold">' + T('حضارة') + '</span><span class="chip">' + esc(L(c.span)) + '</span><span class="chip">' + esc(L(c.region)) + '</span></div>' +
+    '<h1>' + esc(L(c.name)) + '</h1>' +
+    '<p class="lead">' + esc(L(c.intro)) + '</p>' +
+    '<section class="civ-parts">' +
+      '<h2>' + T('النشأة') + '</h2><p>' + esc(L(c.rise)) + '</p>' +
+      '<h2>' + T('الإنجازات') + '</h2><ul>' + ach + '</ul>' +
+      '<h2>' + T('السقوط') + '</h2><p>' + esc(L(c.fall)) + '</p>' +
+    '</section>' +
+    knownBlock(c) + srcBlock(c) + tagsBlock(c) + '</article>');
+}
+
 function viewPodcast() {
   var eps = (window.PODCAST || []);
   var items = eps.map(function (ep) {
@@ -840,6 +993,13 @@ function route() {
     case 'bank': return viewBank();
     case 'download': return viewDownload();
     case 'podcast': return viewPodcast();
+    case 'kings': return viewKings();
+    case 'dynasty': return viewDynasty(arg);
+    case 'king': return viewKing(arg);
+    case 'wars': return viewWars();
+    case 'war': return viewWar(arg);
+    case 'civs': return viewCivs();
+    case 'civ': return viewCiv(arg);
     case 'about': return viewAbout();
     default: return viewHome();
   }

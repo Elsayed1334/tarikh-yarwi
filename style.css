@@ -386,3 +386,14 @@ html[dir="ltr"] .code{letter-spacing:.35rem}
 .ep-play{white-space:nowrap}
 
 .narr-seek{flex:1;min-width:60px;accent-color:#d4af37;height:4px}
+
+/* encyclopedia */
+.facts{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 18px}
+.facts>div{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.18);border-radius:14px;padding:10px 12px}
+[data-theme="light"] .facts>div{background:#fffdf7;border-color:rgba(160,120,40,.2)}
+.facts>div>span{display:block;font-size:.74rem;letter-spacing:.5px;color:var(--gold);margin-bottom:4px}
+.facts ul{margin:0;padding-inline-start:18px}
+.civ-parts h2{font-size:1.05rem;margin:16px 0 6px;color:var(--gold)}
+.civ-parts ul{padding-inline-start:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.grid2{grid-template-columns:1fr}}

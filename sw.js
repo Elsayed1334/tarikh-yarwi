@@ -1,8 +1,8 @@
 /* التاريخ يروي — service worker */
-var V = 'ty-v1.0.12';
+var V = 'ty-v1.0.13';
 var SHELL = [
   './', './index.html', './style.css', './app.js', './mp.js', './manifest.webmanifest',
-  './data/ui.js', './data/en1.js', './data/en2.js', './data/en3.js', './data/en4.js', './data/en5.js', './data/en6.js', './data/en7.js', './data/en8.js', './data/en9.js', './data/s1.js', './data/s2.js', './data/s3.js', './data/s4.js', './data/s5.js',
+  './data/ui.js', './data/en1.js', './data/en2.js', './data/en3.js', './data/en4.js', './data/en5.js', './data/en6.js', './data/en7.js', './data/en8.js', './data/en9.js', './data/en10.js', './data/s1.js', './data/s2.js', './data/s3.js', './data/s4.js', './data/s5.js',
   './data/s6.js', './data/s7.js', './data/s8.js', './data/s9.js', './data/s10.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/logo-hero.jpg',
   './fonts/cairo-400.woff2', './fonts/cairo-700.woff2', './fonts/Amiri-Bold.ttf'

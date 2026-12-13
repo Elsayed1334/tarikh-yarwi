@@ -39,7 +39,7 @@ known:{yes:[
 'غيّرت العمل والمدن والطبقات الاجتماعية، وأدت إلى تشريعات عمل.'
 ],no:[
 'أنها كانت اختراعًا واحدًا في سنة واحدة.',
-'أن الفقر والعملChildية انتهت فورًا: استمرت عقودًا وأُصلحت بالتشريع.',
+'أن الفقر وعمل الأطفال انتهت فورًا: استمرت عقودًا وأُصلحت بالتشريع.',
 'أنها بدأت في ألمانيا أو أمريكا: البداية بريطانية.'
 ]},
 src:['Encyclopaedia Britannica, «Industrial Revolution».','David Landes, The Unbound Prometheus, Cambridge University Press, 2003.','Joel Mokyr, The Enlightened Economy, Yale University Press, 2009.'],

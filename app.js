@@ -181,7 +181,8 @@ function viewStory(id) {
   var L2 = locStory(raw); var st = L2.st;
   var idx = S.indexOf(st), prev = S[idx - 1], next = S[idx + 1];
   var known = st.known || { yes: [], no: [] };
-  var folk = st.folk ? '<span class="chip warn">رواية شعبية — غير مؤكدة تاريخيًا</span>' : '<span class="chip ok">مبنية على مصادر</span>';
+  var folk = st.folk ? '<span class="chip warn">' + T('رواية شعبية — غير مؤكدة تاريخيًا') + '</span>' : '<span class="chip ok">' + T('مبنية على مصادر') + '</span>';
+  if (L2.translated === false) folk += '<span class="chip">' + T('الترجمة الإنجليزية قيد الإكمال') + '</span>';
   var body = (st.body || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
   var yes = (known.yes || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
   var no = (known.no || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');

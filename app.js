@@ -624,7 +624,7 @@ function localizeDOM() {
   }
   var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
   var nodes = [], n;
-  while ((n = w.nextNode())) { if (n.nodeValue && /[\u0600-\u06FF]/.test(n.nodeValue)) nodes.push(n); }
+  while ((n = w.nextNode())) { if (n.nodeValue && /[\u0600-\u06FF\u0660-\u0669]/.test(n.nodeValue)) nodes.push(n); }
   nodes.forEach(function (t) { t.nodeValue = fix(t.nodeValue); });
   Array.prototype.forEach.call(document.querySelectorAll('[placeholder],[title],[aria-label]'), function (e) {
     ['placeholder', 'title', 'aria-label'].forEach(function (at) {

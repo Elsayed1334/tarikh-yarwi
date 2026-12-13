@@ -208,12 +208,17 @@ function viewStory(id) {
       '<button class="btn" id="dlBtn">تحميل الحكاية</button>' +
       '<a class="btn" href="#/quiz/' + st.id + '">اختبر نفسك</a>' +
     '</div>' +
-    '<nav class="story-nav">' + (prev ? '<a href="#/story/' + prev.id + '">→ ' + esc(prev.t) + '</a>' : '<span></span>') +
-      (next ? '<a href="#/story/' + next.id + '" style="text-align:end">' + esc(next.t) + ' ←</a>' : '<span></span>') + '</nav>' +
+    '<nav class="story-nav">' + (prev ? '<a href="#/story/' + prev.id + '">→ ' + esc(localTitle(prev)) + '</a>' : '<span></span>') +
+      (next ? '<a href="#/story/' + next.id + '" style="text-align:end">' + esc(localTitle(next)) + ' ←</a>' : '<span></span>') + '</nav>' +
     '</article>', function () {
       document.getElementById('shareBtn').addEventListener('click', function () { share(st.t, 'من موقع التاريخ يروي: ' + st.t); });
       document.getElementById('dlBtn').addEventListener('click', function () { downloadStory(st); });
     });
+}
+
+function localTitle(st) {
+  var e = (window.STORY_EN || {})[st.id];
+  return (LANG === 'en' && e && e.t) ? e.t : st.t;
 }
 
 function share(title, text) {
@@ -260,8 +265,9 @@ function drawQuestion() {
   if (!q) return finishQuiz();
   QZ.locked = false;
   var pct = Math.round(QZ.i / QZ.ids.length * 100);
+  var qLabel = LANG === 'en' ? 'Question ' : 'سؤال ';
   document.getElementById('quizwrap').innerHTML =
-    '<div class="quiz-top"><span class="small muted">سؤال ' + num(QZ.i + 1) + T(' من ') + num(QZ.ids.length) + '</span>' +
+    '<div class="quiz-top"><span class="small muted">' + qLabel + num(QZ.i + 1) + (LANG === 'en' ? ' of ' : ' من ') + num(QZ.ids.length) + '</span>' +
     '<span class="small" id="qtime" style="color:var(--gold)">' + num(30) + '</span></div>' +
     '<div class="progress"><i style="width:' + pct + '%"></i></div>' +
     '<p class="qtext">' + esc(q.q) + '</p>' +

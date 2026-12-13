@@ -62,6 +62,10 @@ function idsFromSeed(seed, n) {
   return QUESTIONS.map(function (q) { return { id: q.id, k: hashStr('duel:' + seed + ':' + q.id) }; })
     .sort(function (a, b) { return a.k - b.k; }).slice(0, n).map(function (x) { return x.id; });
 }
+function siteUrl() {
+  if (location.protocol === 'file:' || location.origin === 'null') return 'https://elsayed1334.github.io/tarikh-yarwi/';
+  return location.origin + location.pathname;
+}
 function parseHashQuery() {
   var h = location.hash || '', qi = h.indexOf('?');
   if (qi < 0) return {};
@@ -314,7 +318,7 @@ function finishDuel(score, total, secs, extra) {
   var code = extra.code, opp = extra.opp;
   recordRun(score, total, secs, 'duel');
   var me = MP.name() || 'لاعب';
-  var link = location.origin + location.pathname + '#/duel/' + code + '?s=' + score + '&t=' + secs + '&n=' + encodeURIComponent(me);
+  var link = siteUrl() + '#/duel/' + code + '?s=' + score + '&t=' + secs + '&n=' + encodeURIComponent(me);
   var compare = '';
   if (opp) {
     var verdict = opp.s > score ? 'نتيجة صديقك أعلى هذه المرة.' : (score > opp.s ? 'فزت في التحدي.' : (secs <= opp.t ? 'تعادل في النقاط، وأنت أسرع.' : 'تعادل في النقاط، وصديقك أسرع.'));
@@ -419,7 +423,7 @@ function viewDuel(code) {
     });
     document.getElementById('copyCode').addEventListener('click', function () { copy(code); toast('تم نسخ الكود'); });
     document.getElementById('shareCode').addEventListener('click', function () {
-      share('تحدي التاريخ يروي', 'كود التحدي: ' + code + ' — العب نفس الأسئلة العشرة: ' + location.origin + location.pathname + '#/duel/' + code);
+      share('تحدي التاريخ يروي', 'كود التحدي: ' + code + ' — العب نفس الأسئلة العشرة: ' + siteUrl() + '#/duel/' + code);
     });
   });
 }

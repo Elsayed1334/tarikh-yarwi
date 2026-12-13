@@ -356,3 +356,6 @@ p{margin:0 0 12px}
 [data-theme="light"] .score-big{color:#5b3f10}
 [data-theme="light"] .feedback{border-inline-start-color:#8a6420;color:#5f5341}
 [data-theme="light"] .art{opacity:.35}
+
+[hidden]{display:none!important}
+.sheet[hidden]{display:none}

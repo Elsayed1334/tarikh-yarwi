@@ -1,2 +1,8 @@
 node_modules
 .DS_Store
+android/assets/
+android/gen/
+android/classes/
+android/dex/
+android/*.apk
+android/*.zip

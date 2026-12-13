@@ -42,7 +42,8 @@ function toast(msg) {
   toastEl.textContent = msg; toastEl.hidden = false;
   clearTimeout(toastT); toastT = setTimeout(function () { toastEl.hidden = true; }, 2200);
 }
-function fmtTime(sec) { sec = Math.max(0, Math.round(sec || 0)); var m = Math.floor(sec / 60), s = sec % 60; return m ? m + ':' + (s < 10 ? '0' : '') + s : s + ' ث'; }
+function num(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+function fmtTime(sec) { sec = Math.max(0, Math.round(sec || 0)); var m = Math.floor(sec / 60), s = sec % 60; return num(m ? m + ':' + (s < 10 ? '0' : '') + s : s + ' ث'); }
 function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function hashStr(s) { var h = 2166136261 >>> 0; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; }
 function todayKey(d) {
@@ -57,6 +58,20 @@ function dailyIds(key, n) {
     .sort(function (a, b) { return a.k - b.k; }).slice(0, n).map(function (x) { return x.id; });
 }
 function pickIds(n) { return shuffle(QUESTIONS.map(function (q) { return q.id; })).slice(0, n); }
+function idsFromSeed(seed, n) {
+  return QUESTIONS.map(function (q) { return { id: q.id, k: hashStr('duel:' + seed + ':' + q.id) }; })
+    .sort(function (a, b) { return a.k - b.k; }).slice(0, n).map(function (x) { return x.id; });
+}
+function parseHashQuery() {
+  var h = location.hash || '', qi = h.indexOf('?');
+  if (qi < 0) return {};
+  var out = {};
+  h.slice(qi + 1).split('&').forEach(function (p) {
+    var kv = p.split('=');
+    if (kv[0]) out[kv[0]] = decodeURIComponent((kv[1] || '').replace(/\+/g, ' '));
+  });
+  return out;
+}
 
 /* ---------- art + cards ---------- */
 function card(st, withArt) {
@@ -64,7 +79,7 @@ function card(st, withArt) {
   return '<a class="card" href="#/story/' + st.id + '">' +
     (withArt ? '<div class="art ' + st.cat + '"></div>' : '') +
     '<b>' + esc(st.t) + '</b>' +
-    '<div class="meta"><em>' + esc(catName(st.cat)) + '</em><span>' + esc(st.era) + '</span><span>' + st.read + ' دقائق قراءة</span>' + folk + '</div>' +
+    '<div class="meta"><em>' + esc(catName(st.cat)) + '</em><span>' + esc(st.era) + '</span><span>' + num(st.read) + ' دقائق قراءة</span>' + folk + '</div>' +
     '</a>';
 }
 
@@ -91,11 +106,11 @@ function render(html, after) {
 function viewHome() {
   var featured = CATS.map(function (c) { return S.filter(function (s) { return s.cat === c.id; })[0]; }).filter(Boolean);
   var latest = S.slice().reverse().slice(0, 6);
-  var stats = '<div class="stats"><span>' + S.length + ' حكاية</span><span>' + QUESTIONS.length + ' سؤال</span><span>مصدر لكل معلومة</span><span>يعمل بدون إنترنت</span></div>';
+  var stats = '<div class="stats"><span>' + num(S.length) + ' حكاية</span><span>' + num(QUESTIONS.length) + ' سؤال</span><span>مصدر لكل معلومة</span><span>يعمل بدون إنترنت</span></div>';
   var catCards = CATS.map(function (c) {
     var n = S.filter(function (s) { return s.cat === c.id; }).length;
     return '<a class="cat-card" href="#/cat/' + c.id + '"><div class="art ' + c.id + '"></div>' +
-      '<b>' + esc(c.n) + '</b><span>' + n + ' حكاية' + (c.sub ? ' · قسم فرعي' : '') + '</span></a>';
+      '<b>' + esc(c.n) + '</b><span>' + num(n) + ' حكاية' + (c.sub ? ' · قسم فرعي' : '') + '</span></a>';
   }).join('');
   render(
     '<section class="hero">' +
@@ -107,7 +122,7 @@ function viewHome() {
     '<section class="quick">' +
       '<a class="qbtn primary" href="#/challenge">تحدَّ صديقًا<small>كود من ٦ حروف</small></a>' +
       '<a class="qbtn" href="#/daily">تحدي اليوم<small>نفس الأسئلة للجميع</small></a>' +
-      '<a class="qbtn" href="#/bank">أسئلة بالتاريخ<small>' + QUESTIONS.length + ' سؤالًا بمصادرها</small></a>' +
+      '<a class="qbtn" href="#/bank">أسئلة بالتاريخ<small>' + num(QUESTIONS.length) + ' سؤالًا بمصادرها</small></a>' +
     '</section>' +
     '<div class="section-head"><h2>حكايات مختارة</h2><a href="#/cats">كل الأقسام</a></div>' +
     '<div class="rail">' + featured.map(function (s) { return card(s, true); }).join('') + '</div>' +
@@ -131,7 +146,7 @@ function viewCats() {
   function block(list, title) {
     return '<div class="section-head"><h2>' + title + '</h2></div><div class="cats">' + list.map(function (c) {
       var n = S.filter(function (s) { return s.cat === c.id; }).length;
-      return '<a class="cat-card" href="#/cat/' + c.id + '"><div class="art ' + c.id + '"></div><b>' + esc(c.n) + '</b><span>' + n + ' حكاية</span></a>';
+      return '<a class="cat-card" href="#/cat/' + c.id + '"><div class="art ' + c.id + '"></div><b>' + esc(c.n) + '</b><span>' + num(n) + ' حكاية</span></a>';
     }).join('') + '</div>';
   }
   render('<h1>الأقسام</h1><p class="muted small">ثمانية أقسام: أربعة رئيسية وأربعة فرعية.</p>' +
@@ -143,7 +158,7 @@ function viewCat(id) {
   var list = S.filter(function (s) { return s.cat === id; });
   var tags = {}; list.forEach(function (s) { (s.tags || []).forEach(function (t) { tags[t] = (tags[t] || 0) + 1; }); });
   render('<h1>' + esc(c.n) + '</h1><p class="muted small">' + esc(c.d) + '</p>' +
-    '<div class="chips"><span class="chip gold">' + list.length + ' حكاية</span>' +
+    '<div class="chips"><span class="chip gold">' + num(list.length) + ' حكاية</span>' +
     Object.keys(tags).slice(0, 6).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div>' +
     '<div class="list">' + list.map(function (s) { return card(s); }).join('') + '</div>');
 }
@@ -226,8 +241,8 @@ function drawQuestion() {
   QZ.locked = false;
   var pct = Math.round(QZ.i / QZ.ids.length * 100);
   document.getElementById('quizwrap').innerHTML =
-    '<div class="quiz-top"><span class="small muted">سؤال ' + (QZ.i + 1) + ' من ' + QZ.ids.length + '</span>' +
-    '<span class="small" id="qtime" style="color:var(--gold)">٣٠</span></div>' +
+    '<div class="quiz-top"><span class="small muted">سؤال ' + num(QZ.i + 1) + ' من ' + num(QZ.ids.length) + '</span>' +
+    '<span class="small" id="qtime" style="color:var(--gold)">' + num(30) + '</span></div>' +
     '<div class="progress"><i style="width:' + pct + '%"></i></div>' +
     '<p class="qtext">' + esc(q.q) + '</p>' +
     '<div class="opts" id="opts">' + q.o.map(function (t, i) { return '<button class="opt" data-i="' + i + '">' + esc(t) + '</button>'; }).join('') + '</div>' +
@@ -235,7 +250,7 @@ function drawQuestion() {
   var left = 30, tEl = document.getElementById('qtime');
   stopTimers();
   timerRef = setInterval(function () {
-    left--; tEl.textContent = left > 0 ? String(left) : '٠';
+    left--; tEl.textContent = num(left > 0 ? left : 0);
     if (left <= 0) { stopTimers(); answer(-1); }
   }, 1000);
   Array.prototype.forEach.call(document.querySelectorAll('#opts .opt'), function (b) {
@@ -265,10 +280,10 @@ function finishQuiz() {
   var score = QZ.right, total = QZ.ids.length;
   var mode = QZ.mode, extra = QZ.extra;
   if (mode === 'daily') return finishDaily(score, total, secs);
-  if (mode === 'duel') return finishDuel(score, total, secs);
+  if (mode === 'duel') return finishDuel(score, total, secs, extra);
   var pct = Math.round(score / total * 100);
   var msg = pct === 100 ? 'نتيجة كاملة. أنت تقرأ بعناية.' : pct >= 70 ? 'نتيجة قوية.' : pct >= 40 ? 'بداية جيدة، أعد قراءة الحكايات.' : 'لا بأس، الحكايات هنا قصيرة وواضحة.';
-  render('<h1>نتيجة التحدي</h1><div class="score-big">' + score + ' / ' + total + '</div>' +
+  render('<h1>نتيجة التحدي</h1><div class="score-big">' + num(score) + ' / ' + num(total) + '</div>' +
     '<p class="center muted">' + msg + ' الوقت: ' + fmtTime(secs) + '</p>' +
     '<div class="share-row"><button class="btn primary block" id="again">تحدٍّ جديد</button></div>' +
     '<div class="share-row"><a class="btn block" href="#/challenge">تحدَّ صديقًا بكود</a></div>' +
@@ -277,178 +292,159 @@ function finishQuiz() {
     });
 }
 
-function finishDaily(score, total, secs) {
-  var key = todayKey();
-  render('<h1>تحدي اليوم</h1><div class="score-big">' + score + ' / ' + total + '</div>' +
-    '<p class="center muted">الوقت: ' + fmtTime(secs) + '</p>' +
-    '<div class="panel" id="submitPanel"><p class="small muted">أضف اسمك للوحة ترتيب اليوم. النتيجة تُسجَّل مرة واحدة في اليوم.</p>' +
-    '<div class="field"><label>اسم يظهر في الترتيب</label><input class="name-input" id="nick" maxlength="20" value="' + esc(store('name') || '') + '" placeholder="مثال: أبو يوسف"></div>' +
-    '<button class="btn primary block" id="sendScore">سجّل نتيجتي</button></div>' +
-    '<div class="share-row"><a class="btn block" href="#/board">لوحة الترتيب</a></div>', function () {
-      document.getElementById('sendScore').addEventListener('click', function () {
-        var nm = (document.getElementById('nick').value || '').trim();
-        if (!nm) return toast('اكتب اسمًا أولًا');
-        store('name', nm);
-        var btn = document.getElementById('sendScore'); btn.disabled = true; btn.textContent = 'جارٍ التسجيل...';
-        MP.submitDaily(key, nm, score, total, secs).then(function (r) {
-          if (r === 'ok') { toast('تم تسجيل نتيجتك'); location.hash = '#/board'; }
-          else if (r === 'dup') { toast('سجّلت نتيجة اليوم بالفعل'); location.hash = '#/board'; }
-          else { toast('تعذّر الاتصال، النتيجة محفوظة على جهازك'); btn.disabled = false; btn.textContent = 'حاول مرة أخرى'; }
-        });
-      });
-    });
+function recordRun(score, total, secs, kind) {
+  MP.save({ d: todayKey(), s: score, n: total, t: secs, kind: kind });
 }
 
-function finishDuel(score, total, secs) {
-  var code = QZ.extra.code, side = QZ.extra.side, name = store('name') || 'لاعب';
-  MP.postScore(code, side, name, score, secs).then(function () {
-    location.hash = '#/duel/' + code;
-  }).catch(function () {
-    render('<div class="empty">تعذّر إرسال النتيجة. تحقق من الاتصال وحاول من صفحة التحدي.</div>');
-  });
+function finishDaily(score, total, secs) {
+  recordRun(score, total, secs, 'daily');
+  render('<h1>تحدي اليوم</h1><div class="score-big">' + num(score) + ' / ' + num(total) + '</div>' +
+    '<p class="center muted">الوقت: ' + fmtTime(secs) + '</p>' +
+    '<div class="panel"><p class="small muted">حُفظت نتيجتك على هذا الجهاز. صفحة «نتائجي» تعرض أفضل نتيجة لكل نوع تحدٍّ، ولا تُرسَل إلى أي سيرفر.</p></div>' +
+    '<div class="share-row"><a class="btn primary block" href="#/board">نتائجي</a></div>' +
+    '<div class="share-row"><a class="btn block" href="#/challenge">تحدَّ صديقًا بكود</a></div>');
+}
+
+function playerBox(name, r, tag) {
+  return '<div class="player"><b>' + esc(name || 'لاعب') + '</b><span>' + r.s + ' صحيحة · ' + fmtTime(r.t) + '</span>' +
+    (tag ? '<span style="display:block;color:var(--gold)">' + esc(tag) + '</span>' : '') + '</div>';
+}
+
+function finishDuel(score, total, secs, extra) {
+  var code = extra.code, opp = extra.opp;
+  recordRun(score, total, secs, 'duel');
+  var me = MP.name() || 'لاعب';
+  var link = location.origin + location.pathname + '#/duel/' + code + '?s=' + score + '&t=' + secs + '&n=' + encodeURIComponent(me);
+  var compare = '';
+  if (opp) {
+    var verdict = opp.s > score ? 'نتيجة صديقك أعلى هذه المرة.' : (score > opp.s ? 'فزت في التحدي.' : (secs <= opp.t ? 'تعادل في النقاط، وأنت أسرع.' : 'تعادل في النقاط، وصديقك أسرع.'));
+    compare = '<div class="versus">' + playerBox(me, { s: score, t: secs }, 'أنت') + '<div class="vs">ضد</div>' + playerBox(opp.n, opp) + '</div>' +
+      '<p class="center" style="font-size:1.02rem">' + verdict + '</p>';
+  }
+  render('<h1>نتيجة التحدي</h1><div class="score-big">' + num(score) + ' / ' + num(total) + '</div>' +
+    '<p class="center muted">الوقت: ' + fmtTime(secs) + '</p>' + compare +
+    '<div class="panel"><p class="small muted">أرسل هذا الرابط لصديقك: فيه الكود ونتيجتك، فيلعب نفس الأسئلة العشرة وتظهر المقارنة عنده.</p>' +
+    '<button class="btn primary block" id="shareResult">إرسال النتيجة لصديق</button>' +
+    '<div style="height:8px"></div><button class="btn block" id="copyResult">انسخ الرابط</button></div>' +
+    '<div class="share-row"><a class="btn block" href="#/challenge">تحدٍّ آخر</a></div>', function () {
+      document.getElementById('shareResult').addEventListener('click', function () {
+        share('تحدي التاريخ يروي', 'كود التحدي ' + code + ' — نتيجتي ' + score + '/' + total + '. العب نفس الأسئلة: ' + link);
+      });
+      document.getElementById('copyResult').addEventListener('click', function () { copy(link); toast('تم نسخ الرابط'); });
+    });
 }
 
 /* ---------- challenge hub ---------- */
 function viewChallenge() {
+  var today = MP.day(todayKey());
+  var todayLine = today.length ? '<p class="small" style="color:var(--gold)">نتيجتك اليوم: ' + today.map(function (r) { return r.label + ' ' + r.s + '/' + r.n; }).join(' · ') + '</p>' : '';
   render('<h1>التحدي</h1>' +
     '<div class="panel"><h2 style="margin-top:0">تحدي اليوم</h2>' +
-      '<p class="small muted">عشرة أسئلة، نفسها لكل الزوار اليوم. لوحة ترتيب يومية وأسبوعية.</p>' +
+      '<p class="small muted">عشرة أسئلة مشتقة من تاريخ اليوم، فيحصل عليها كل من يلعب نفس اليوم بنفس الترتيب، على أي جهاز.</p>' + todayLine +
       '<button class="btn primary block" id="startDaily">ابدأ أسئلة اليوم</button>' +
-      '<div style="height:8px"></div><a class="btn block" href="#/board">لوحة الترتيب</a></div>' +
+      '<div style="height:8px"></div><a class="btn block" href="#/board">نتائجي</a></div>' +
     '<div class="panel"><h2 style="margin-top:0">تحدَّ صديقًا</h2>' +
-      '<p class="small muted">تنشئ تحديًا فيظهر كود من ٦ حروف. يفتحه صديقك ويلعب نفس الأسئلة العشرة، ثم تظهر النتيجتان.</p>' +
+      '<p class="small muted">تنشئ تحديًا فيظهر كود من ٦ حروف. الكود نفسه يحدد الأسئلة العشرة، فيلعب صديقك نفسها بالضبط. أرسل له رابط نتيجتك لتظهر المقارنة.</p>' +
       '<button class="btn primary block" id="createDuel">أنشئ تحديًا وأعطني الكود</button>' +
       '<div class="field" style="margin-top:14px"><label>عندك كود من صديق؟</label>' +
       '<input class="code-input" id="joinCode" maxlength="6" placeholder="ABC123" autocomplete="off"></div>' +
       '<button class="btn block" id="joinDuel">ادخل التحدي</button></div>' +
     '<div class="panel"><h2 style="margin-top:0">كيف يعمل؟</h2><ol class="small muted" style="padding-inline-start:18px;line-height:1.9">' +
-      '<li>الأسئلة مؤلفة من حكايات الموقع نفسها، ولكل سؤال مصدره.</li>' +
+      '<li>الأسئلة مؤلفة من حكايات الموقع نفسه، ولكل سؤال مصدره.</li>' +
+      '<li>الكود يشفّر بذرة الأسئلة: لا حساب ولا تسجيل، ويعمل بلا إنترنت.</li>' +
       '<li>النتيجة عدد الإجابات الصحيحة، والوقت يفصل عند التعادل.</li>' +
-      '<li>الترتيب اليومي يجمع نتيجة كل يوم، والأسبوعي يجمع آخر ٧ أيام.</li>' +
-      '<li>النتائج تُرسَل من التطبيق، فهي للمتعة والتشجيع لا لجوائز.</li></ol></div>');
+      '<li>نتائجك محفوظة على جهازك فقط، وليست ترتيبًا عامًا بين الزوار.</li></ol></div>');
   document.getElementById('startDaily').addEventListener('click', function () {
-    startQuiz(dailyIds(todayKey(), 10), 'daily');
+    withName(function () { startQuiz(dailyIds(todayKey(), 10), 'daily'); });
   });
   document.getElementById('createDuel').addEventListener('click', function () {
-    withName(function (nm) {
-      var btn = document.getElementById('createDuel'); btn.disabled = true; btn.textContent = 'جارٍ الإنشاء...';
-      MP.createDuel(nm, pickIds(10)).then(function (code) {
-        location.hash = '#/duel/' + code;
-      }).catch(function () { btn.disabled = false; btn.textContent = 'أنشئ تحديًا وأعطني الكود'; toast('تعذّر الإنشاء، تحقق من الاتصال'); });
+    withName(function () {
+      location.hash = '#/duel/' + MP.code();
     });
   });
   document.getElementById('joinDuel').addEventListener('click', function () {
     var c = (document.getElementById('joinCode').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (c.length !== 6) return toast('الكود ٦ حروف');
+    if (c.length !== 6 || MP.seedFromCode(c) === null) return toast('الكود ٦ حروف أو أرقام');
     location.hash = '#/duel/' + c;
   });
 }
+
 function withName(cb) {
-  var cur = store('name');
+  var cur = MP.name();
   if (cur) return cb(cur);
   var sheet = document.getElementById('sheet'), inner = document.getElementById('sheet-inner');
-  inner.innerHTML = '<h3 style="margin-top:0">اسمك في التحدي</h3><p class="small muted">يظهر لصديقك وفي لوحة الترتيب. حتى ٢٠ حرفًا.</p>' +
+  inner.innerHTML = '<h3 style="margin-top:0">اسمك في التحدي</h3><p class="small muted">يظهر لك ولصديقك فقط، ويُحفظ على جهازك. حتى ٢٠ حرفًا.</p>' +
     '<input class="name-input" id="nameIn" maxlength="20" placeholder="مثال: أبو يوسف">' +
     '<div style="height:10px"></div><button class="btn primary block" id="nameOk">متابعة</button>';
   sheet.hidden = false;
   document.getElementById('nameOk').addEventListener('click', function () {
     var v = (document.getElementById('nameIn').value || '').trim();
     if (!v) return toast('اكتب اسمًا');
-    store('name', v); sheet.hidden = true; cb(v);
+    MP.setName(v); sheet.hidden = true; cb(v);
   });
   document.getElementById('nameIn').focus();
 }
 
-/* ---------- duel ---------- */
+/* ---------- duel (server-free: the code is the seed) ---------- */
 function viewDuel(code) {
-  code = (code || '').toUpperCase();
-  render('<h1>التحدي</h1><p class="small muted">جارٍ فتح الكود...</p>');
-  var uidP = MP.uid();
-  var paint = function (d, uid) {
-    if (!d) return render('<h1>التحدي</h1><div class="empty">لا يوجد تحدٍّ بهذا الكود. تأكد من الحروف الستة.</div><div class="share-row"><a class="btn block" href="#/challenge">رجوع</a></div>');
-    var a = d.a || {}, b = d.b || {};
-    var iAmA = a.uid === uid, iAmB = b && b.uid === uid;
-    var joined = iAmA || iAmB;
-    var mySide = iAmA ? 'a' : (iAmB ? 'b' : null);
-    var myScore = mySide ? (mySide === 'a' ? a.s : b.s) : -1;
-    var bothDone = a.s >= 0 && b && b.s >= 0;
-    var win = bothDone ? (a.s > b.s ? 'a' : b.s > a.s ? 'b' : (a.t <= b.t ? 'a' : 'b')) : null;
-    var html = '<div class="chips"><span class="chip gold">كود التحدي</span></div>' +
-      '<div class="code">' + esc(code) + '</div>' +
-      '<div class="versus">' +
-        '<div class="player' + (win === 'a' ? ' win' : '') + '"><b>' + esc(a.name || 'لاعب') + '</b><span>' + (a.s >= 0 ? a.s + ' صحيحة · ' + fmtTime(a.t) : 'لم يلعب بعد') + '</span></div>' +
-        '<div class="vs">ضد</div>' +
-        '<div class="player' + (win === 'b' ? ' win' : '') + '"><b>' + esc(b && b.name ? b.name : 'بانتظار صديق') + '</b><span>' + (b && b.s >= 0 ? b.s + ' صحيحة · ' + fmtTime(b.t) : 'لم يلعب بعد') + '</span></div>' +
-      '</div>';
-    if (!b) {
-      html += '<div class="panel"><p class="small muted">أرسل الكود لصديقك. حين يفتحه ويلعب، تظهر نتيجته هنا.</p>' +
-        '<button class="btn block" id="copyCode">انسخ الكود</button>' +
-        '<div style="height:8px"></div><button class="btn primary block" id="shareCode">شارك رابط التحدي</button></div>';
-    }
-    if (!joined) {
-      html += '<div class="panel"><p class="small">هذا التحدي جاهز. انضم وستلعب نفس الأسئلة العشرة.</p>' +
-        '<button class="btn primary block" id="joinNow">انضم وابدأ</button></div>';
-    } else if (myScore < 0) {
-      html += '<div class="panel"><p class="small">دورك الآن: عشرة أسئلة، ٣٠ ثانية لكل سؤال.</p>' +
-        '<button class="btn primary block" id="playNow">ابدأ أسئلتي</button></div>';
-    } else if (!bothDone) {
-      html += '<div class="panel"><p class="small muted">سجّلنا نتيجتك: ' + myScore + ' من ' + (d.q ? d.q.length : 10) + '. بانتظار الطرف الآخر...</p></div>';
-    } else {
-      html += '<div class="panel"><p class="center" style="font-size:1.05rem">' +
-        (win === 'tie' ? 'تعادل.' : (win === mySide ? 'فزت في التحدي.' : 'خسرت هذه المرة، والحكايات هي الفائز.')) + '</p></div>';
-    }
-    html += '<div class="share-row"><a class="btn block" href="#/challenge">تحدٍّ آخر</a></div>';
-    render(html, function () {
-      var cc = document.getElementById('copyCode'); if (cc) cc.addEventListener('click', function () { copy(code); toast('تم نسخ الكود'); });
-      var sc = document.getElementById('shareCode');
-      if (sc) sc.addEventListener('click', function () { share('تحدي التاريخ يروي', 'كود التحدي: ' + code + ' — ' + location.href); });
-      var jn = document.getElementById('joinNow');
-      if (jn) jn.addEventListener('click', function () {
-        withName(function (nm) {
-          jn.disabled = true; jn.textContent = 'جارٍ الانضمام...';
-          MP.joinDuel(code, nm).then(function () { startQuiz(d.q, 'duel', { code: code, side: 'b' }); })
-            .catch(function () { toast('تعذّر الانضمام'); jn.disabled = false; });
-        });
-      });
-      var pn = document.getElementById('playNow');
-      if (pn) pn.addEventListener('click', function () { startQuiz(d.q, 'duel', { code: code, side: mySide }); });
-      if (joined && !bothDone && !(myScore < 0)) {
-        stopTimers();
-        timerRef = setInterval(function () {
-          MP.getDuel(code).then(function (nd) { if (nd && nd.b && nd.b.s >= 0) { stopTimers(); paint(nd, uid); } }).catch(function () {});
-        }, 7000);
-      }
+  code = (code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var seed = MP.seedFromCode(code);
+  if (seed === null || code.length !== 6) {
+    return render('<h1>التحدي</h1><div class="empty">كود غير صالح. الكود ٦ حروف أو أرقام.</div>' +
+      '<div class="share-row"><a class="btn block" href="#/challenge">رجوع</a></div>');
+  }
+  var q = parseHashQuery();
+  var opp = null;
+  if (q.s !== undefined && q.s !== '') {
+    var os = parseInt(q.s, 10); if (isNaN(os)) os = 0;
+    var ot = parseInt(q.t, 10); if (isNaN(ot)) ot = 0;
+    opp = { s: Math.max(0, Math.min(10, os)), t: Math.max(0, ot), n: (q.n || 'صديقك').slice(0, 20) };
+  }
+  var ids = idsFromSeed(seed, 10);
+  var html = '<h1>تحدي بكود</h1>' +
+    '<p class="small muted">هذا الكود يحدد عشرة أسئلة بعينها. أي شخص يفتحه يلعب نفس الأسئلة.</p>' +
+    '<div class="code">' + esc(code) + '</div>';
+  if (opp) {
+    html += '<div class="versus">' + playerBox(opp.n, opp, 'صديقك') + '<div class="vs">ضد</div>' +
+      '<div class="player"><b>أنت</b><span>لم تلعب بعد</span></div></div>';
+  }
+  html += '<div class="panel"><p class="small muted">' + (opp ? 'العب نفس الأسئلة العشرة وستظهر المقارنة بنتيجتك.' : 'ابدأ أسئلتك، أو أرسل الكود لصديقك ليبدأ هو.') + '</p>' +
+    '<button class="btn primary block" id="playNow">ابدأ أسئلتي (' + ids.length + ' أسئلة)</button>' +
+    '<div style="height:8px"></div><button class="btn block" id="copyCode">انسخ الكود</button>' +
+    '<div style="height:8px"></div><button class="btn block" id="shareCode">شارك الكود</button></div>' +
+    '<div class="share-row"><a class="btn block" href="#/challenge">تحدٍّ آخر</a></div>';
+  render(html, function () {
+    document.getElementById('playNow').addEventListener('click', function () {
+      withName(function () { startQuiz(ids, 'duel', { code: code, opp: opp }); });
     });
-  };
-  Promise.all([MP.getDuel(code), uidP]).then(function (r) { paint(r[0], r[1]); })
-    .catch(function () { render('<h1>التحدي</h1><div class="empty">تعذّر الاتصال. التحدي بين الزوار يحتاج إنترنت.</div>'); });
+    document.getElementById('copyCode').addEventListener('click', function () { copy(code); toast('تم نسخ الكود'); });
+    document.getElementById('shareCode').addEventListener('click', function () {
+      share('تحدي التاريخ يروي', 'كود التحدي: ' + code + ' — العب نفس الأسئلة العشرة: ' + location.origin + location.pathname + '#/duel/' + code);
+    });
+  });
 }
 
-/* ---------- leaderboard ---------- */
+/* ---------- results (device only) ---------- */
 function viewBoard() {
   var tab = store('boardTab') || 'day';
-  render('<h1>لوحة الترتيب</h1>' +
-    '<div class="tabs"><button data-t="day">اليوم</button><button data-t="week">الأسبوع</button></div>' +
-    '<div id="boardBody"><div class="empty">جارٍ التحميل...</div></div>', function () {
+  var t0 = MP.total();
+  render('<h1>نتائجي</h1>' +
+    '<p class="small muted">هذه نتائجك على هذا الجهاز فقط. لا حساب ولا إرسال إلى سيرفر، وليست ترتيبًا عامًا بين الزوار.</p>' +
+    '<div class="tabs"><button data-t="day">اليوم</button><button data-t="week">آخر ٧ أيام</button></div>' +
+    '<div id="boardBody"></div>' +
+    '<p class="small muted" style="margin-top:16px">جولات مسجلة: ' + t0.runs + (t0.runs ? ' · أفضل نتيجة: ' + t0.best + '/10' : '') + '</p>', function () {
     function load(t) {
       store('boardTab', t);
       Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) { b.classList.toggle('on', b.getAttribute('data-t') === t); });
+      var rows = t === 'day' ? MP.day(todayKey()) : MP.week();
       var body = document.getElementById('boardBody');
-      body.innerHTML = '<div class="empty">جارٍ التحميل...</div>';
-      var p = t === 'day' ? MP.board(todayKey()) : MP.weekBoard();
-      p.then(function (rows) {
-        if (!rows || !rows.length) { body.innerHTML = '<div class="empty">لا نتائج بعد. كن أول من يلعب اليوم.</div>'; return; }
-        var me = store('name');
-        body.innerHTML = '<div class="rows">' + rows.map(function (r, i) {
-          var cls = 'row' + (i === 0 ? ' top1' : i === 1 ? ' top2' : i === 2 ? ' top3' : '') + (me && r.name === me ? ' me' : '');
-          return '<div class="' + cls + '"><div class="rk">' + (i + 1) + '</div><div class="nm">' + esc(r.name) + '</div>' +
-            '<div class="sc">' + r.s + '</div><div class="tm">' + fmtTime(r.t) + '</div></div>';
-        }).join('') + '</div>' +
-          '<p class="small muted" style="margin-top:12px">' + (t === 'day' ? 'ترتيب اليوم الحالي' : 'مجموع آخر ٧ أيام') + ' · الترتيب بعدد الإجابات الصحيحة ثم الأسرع.</p>' +
-          '<div class="share-row"><a class="btn block" href="#/challenge">شارك في التحدي</a></div>';
-      }).catch(function () {
-        body.innerHTML = '<div class="empty">تعذّر تحميل الترتيب. تحقق من الاتصال.</div>';
-      });
+      if (!rows.length) { body.innerHTML = '<div class="empty">لا نتائج بعد. ابدأ تحدي اليوم أو تحدّيًا بكود.</div>'; return; }
+      body.innerHTML = '<div class="rows">' + rows.map(function (r, i) {
+        return '<div class="row' + (i === 0 && t === 'day' ? ' top1' : '') + '"><div class="rk">' + (i + 1) + '</div>' +
+          '<div class="nm">' + esc(r.label) + '</div><div class="sc">' + num(r.s) + '</div><div class="tm">' + fmtTime(r.t) + '</div></div>';
+      }).join('') + '</div>' +
+        '<p class="small muted" style="margin-top:12px">' + (t === 'day' ? 'أفضل نتيجة لكل نوع تحدٍّ اليوم.' : 'أفضل نتيجة في كل يوم من آخر سبعة أيام.') + '</p>' +
+        '<div class="share-row"><a class="btn block" href="#/challenge">شارك في التحدي</a></div>';
     }
     Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) {
       b.addEventListener('click', function () { load(b.getAttribute('data-t')); });
@@ -526,6 +522,7 @@ function viewAbout() {
       '<li>الحكاية الأسطورية أو الشعبية تحمل وسم «رواية شعبية — غير مؤكدة تاريخيًا» من أولها، وتُروى على أنها رواية لا خبرًا.</li>' +
       '<li>لا تُلفَّق تواريخ ولا أسماء. عند اختلاف المصادر نذكر الخلاف بدل اختيار رقم مريح.</li>' +
       '<li>الأسئلة مؤلفة من نص الحكايات نفسها، وكل سؤال مرفق بمصدره.</li></ul></section>' +
+    '<section class="panel"><h2 style="margin-top:0">الخصوصية</h2><p class="small muted">لا حسابات ولا تسجيل ولا إرسال بياناتك إلى سيرفر. اسمك في التحدي ونتائجك يُحفظان في متصفحك أو تطبيقك فقط، ولا يجمع الموقع أرقام هواتف ولا بريدًا إلكترونيًا.</p></section>' +
     '<section class="panel"><h2 style="margin-top:0">تثبيت التطبيق على الهاتف</h2>' +
       '<p class="small muted">الموقع يعمل كتطبيق: من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية». على أندرويد يمكن تحميل ملف APK من صفحة التحميل.</p>' +
       '<a class="btn block" href="#/download">صفحة التحميل</a></section>' +

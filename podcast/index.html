@@ -48,11 +48,11 @@
   <h1 data-ar="بودكاست التاريخ يروي" data-en="The Tarikh Yarwi podcast">بودكاست التاريخ يروي</h1>
   <p class="lead" data-ar="حكايات التاريخ بصوت مسموع: حلقات من موقع التاريخ يروي، كل حلقة مبنية على حكاية موثّقة بمصادرها، مع فصل واضح بين المؤكد والرواية الشعبية." data-en="History stories told aloud: episodes from the Tarikh Yarwi site, each built on a documented story with its sources, keeping a clear line between evidence and popular legend.">حكايات التاريخ بصوت مسموع: حلقات من موقع التاريخ يروي، كل حلقة مبنية على حكاية موثّقة بمصادرها، مع فصل واضح بين المؤكد والرواية الشعبية.</p>
   <div class="subs">      <a class="btn gold" id="spotifyBtn" href="#" aria-disabled="true" rel="noopener">اسمع على سبوتيفاي</a>
-      <a class="btn gold" id="appleBtn" href="#" aria-disabled="true" rel="noopener">اسمع على أبل بودكاست</a>
+      <a class="btn gold" id="appleBtn" href="https://podcasts.apple.com/us/podcast/%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D9%8A%D8%B1%D9%88%D9%8A/id6846604602" target="_blank" rel="noopener">اسمع على أبل بودكاست</a>
       <a class="btn" href="../feed.xml">رابط RSS</a>
       <a class="btn" href="../">الموقع</a></div>
-  <div class="note" id="note" data-ar="سبوتيفاي وأبل لسه مش مربوطين بحساب البودكاست. لحد ما يتم الربط، استخدم رابط RSS في أي تطبيق بودكاست (Overcast، Pocket Casts، Apple Podcasts بإضافة رابط)."
-       data-en="Spotify and Apple are not connected to a podcast account yet. Until they are, use the RSS link in any podcast app.">سبوتيفاي وأبل لسه مش مربوطين بحساب البودكاست. لحد ما يتم الربط، استخدم رابط RSS في أي تطبيق بودكاست.</div>
+  <div class="note" id="note" data-ar="البرنامج متاح على أبل بودكاست من الزرار اللي فوق. سبوتيفاي لسه مش مربوط بحساب البودكاست؛ لحد ما يتم الربط استخدم رابط RSS في أي تطبيق بودكاست."
+       data-en="The show is on Apple Podcasts via the button above. Spotify is not connected to a podcast account yet; until it is, use the RSS link in any podcast app.">البرنامج متاح على أبل بودكاست من الزرار اللي فوق. سبوتيفاي لسه مش مربوط بحساب البودكاست؛ لحد ما يتم الربط استخدم رابط RSS في أي تطبيق بودكاست.</div>
   <p class="lead"><span data-ar="٨ حلقة · 30:21 إجمالي" data-en="٨ episodes · 30:21 total">٨ حلقة · 30:21 إجمالي</span></p>
     <div class="ep" id="ep01">
       <h2>كيف بُنيت الأهرامات؟</h2>
@@ -130,9 +130,8 @@
   }
   btn.addEventListener('click',function(){lang=lang==='en'?'ar':'en';try{localStorage.setItem('ty_pod_lang',lang);}catch(e){}apply();});
   apply();
-  var SPOTIFY=null, APPLE=null;
+  var SPOTIFY=null;
   if(SPOTIFY){var s=document.getElementById('spotifyBtn');s.href=SPOTIFY;s.removeAttribute('aria-disabled');}
-  if(APPLE){var a=document.getElementById('appleBtn');a.href=APPLE;a.removeAttribute('aria-disabled');}
 })();
 </script>
 </body>

@@ -1,13 +1,11 @@
 /* التاريخ يروي — service worker */
-var V = 'ty-v1.0.35';
+var V = 'ty-v1.0.36';
 var SHELL = [
   './', './index.html', './style.css', './app.js', './mp.js', './manifest.webmanifest', './feed.xml', './podcast/index.html', './podcast/ep01.html', './podcast/ep02.html', './podcast/ep03.html', './podcast/ep04.html', './podcast/ep05.html', './podcast/ep06.html', './podcast/ep07.html', './podcast/ep08.html',
   './data/ui.js', './data/en1.js', './data/en2.js', './data/en3.js', './data/en4.js', './data/en5.js', './data/en6.js', './data/en7.js', './data/en8.js', './data/en9.js', './data/en10.js', './data/en11.js', './data/podcast.js', './data/kings.js', './data/wars.js', './data/wars2.js', './data/civs.js', './data/s1.js', './data/s2.js', './data/s3.js', './data/s4.js', './data/s5.js',
   './data/s6.js', './data/s7.js', './data/s8.js', './data/s9.js', './data/s10.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/logo-hero.jpg', './icons/podcast-cover.jpg',
-  './fonts/cairo-400.woff2', './fonts/cairo-700.woff2', './fonts/Amiri-Bold.ttf',
-  './audio/ep01.mp3', './audio/ep02.mp3', './audio/ep03.mp3', './audio/ep04.mp3',
-  './audio/ep05.mp3', './audio/ep06.mp3', './audio/ep07.mp3', './audio/ep08.mp3'
+  './fonts/cairo-400.woff2', './fonts/cairo-700.woff2', './fonts/Amiri-Bold.ttf'
 ];
 
 self.addEventListener('install', function (e) {
@@ -25,6 +23,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return; // let Firebase calls go to the network
+  if (url.pathname.indexOf('/audio/') !== -1) return; // الصوت بيتحمّل من الشبكة/الملفات مباشرة، مش من الكاش (عشان مايتقفلش على نسخة قديمة)
   e.respondWith(
     caches.match(req).then(function (hit) {
       var net = fetch(req).then(function (res) {

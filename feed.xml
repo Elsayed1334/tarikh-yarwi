@@ -9,7 +9,7 @@
     <description>حكايات التاريخ بصوت مسموع: حلقات من موقع التاريخ يروي، كل حلقة مبنية على حكاية موثّقة بمصادرها، مع فصل واضح بين المؤكد والرواية الشعبية.</description>
     <language>ar</language>
     <copyright>© 2026 رواق/التاريخ يروي</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 03:30:42 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 03:32:45 +0000</lastBuildDate>
     <generator>التاريخ يروي</generator>
     <itunes:author>رواق/التاريخ يروي</itunes:author>
     <itunes:summary>حكايات التاريخ بصوت مسموع: حلقات من موقع التاريخ يروي، كل حلقة مبنية على حكاية موثّقة بمصادرها، مع فصل واضح بين المؤكد والرواية الشعبية.</itunes:summary>
@@ -100,12 +100,12 @@
       <link>https://elsayed1334.github.io/tarikh-yarwi/podcast/ep04.html</link>
       <guid isPermaLink="false">tarikh-yarwi-ep04</guid>
       <pubDate>Mon, 14 Dec 2026 05:20:00 +0000</pubDate>
-      <description><![CDATA[<p>كيف حُسمت معركة في يوم حار عند قرني حطين، وبعدها بأشهر دخل صلاح الدين القدس.</p><p>المدة: ٣:٢١ — Hattin: the day Jerusalem was recovered.</p>]]></description>
-      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep04.mp3" length="2420655" type="audio/mpeg"/>
+      <description><![CDATA[<p>كيف حُسمت معركة في يوم حار عند قرني حطين، وبعدها بأشهر دخل صلاح الدين القدس.</p><p>المدة: ٣:٤٦ — Hattin: the day Jerusalem was recovered.</p>]]></description>
+      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep04-algenib-v2.mp3" length="2715630" type="audio/mpeg"/>
       <itunes:title>حطين: يوم استُعيدت القدس</itunes:title>
       <itunes:author>رواق/التاريخ يروي</itunes:author>
       <itunes:summary>كيف حُسمت معركة في يوم حار عند قرني حطين، وبعدها بأشهر دخل صلاح الدين القدس.</itunes:summary>
-      <itunes:duration>00:03:21</itunes:duration>
+      <itunes:duration>00:03:46</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>4</itunes:episode>
       <itunes:season>1</itunes:season>
@@ -117,12 +117,12 @@
       <link>https://elsayed1334.github.io/tarikh-yarwi/podcast/ep03.html</link>
       <guid isPermaLink="false">tarikh-yarwi-ep03</guid>
       <pubDate>Mon, 14 Dec 2026 05:10:00 +0000</pubDate>
-      <description><![CDATA[<p>أول وثيقة تنظم العلاقة بين جماعات مختلفة في مدينة واحدة، وما تقوله نصوصها عن العيش المشترك.</p><p>المدة: ٤:١٥ — The Constitution of Medina.</p>]]></description>
-      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep03.mp3" length="3072358" type="audio/mpeg"/>
+      <description><![CDATA[<p>أول وثيقة تنظم العلاقة بين جماعات مختلفة في مدينة واحدة، وما تقوله نصوصها عن العيش المشترك.</p><p>المدة: ٤:٢٦ — The Constitution of Medina.</p>]]></description>
+      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep03-algenib-v2.mp3" length="3197119" type="audio/mpeg"/>
       <itunes:title>صحيفة المدينة</itunes:title>
       <itunes:author>رواق/التاريخ يروي</itunes:author>
       <itunes:summary>أول وثيقة تنظم العلاقة بين جماعات مختلفة في مدينة واحدة، وما تقوله نصوصها عن العيش المشترك.</itunes:summary>
-      <itunes:duration>00:04:15</itunes:duration>
+      <itunes:duration>00:04:26</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>3</itunes:episode>
       <itunes:season>1</itunes:season>

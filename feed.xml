@@ -9,7 +9,7 @@
     <description>حكايات التاريخ بصوت مسموع: حلقات من موقع التاريخ يروي، كل حلقة مبنية على حكاية موثّقة بمصادرها، مع فصل واضح بين المؤكد والرواية الشعبية.</description>
     <language>ar</language>
     <copyright>© 2026 رواق/التاريخ يروي</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 03:34:56 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 03:36:27 +0000</lastBuildDate>
     <generator>التاريخ يروي</generator>
     <itunes:author>رواق/التاريخ يروي</itunes:author>
     <itunes:summary>حكايات التاريخ بصوت مسموع: حلقات من موقع التاريخ يروي، كل حلقة مبنية على حكاية موثّقة بمصادرها، مع فصل واضح بين المؤكد والرواية الشعبية.</itunes:summary>
@@ -66,12 +66,12 @@
       <link>https://elsayed1334.github.io/tarikh-yarwi/podcast/ep06.html</link>
       <guid isPermaLink="false">tarikh-yarwi-ep06</guid>
       <pubDate>Mon, 14 Dec 2026 05:40:00 +0000</pubDate>
-      <description><![CDATA[<p>تقنية صغيرة غيّرت مصير المعرفة: كيف انتقل الورق من الصين إلى سمرقند وبغداد ثم إلى أوروبا.</p><p>المدة: ٣:٥١ — Paper: from China to Baghdad.</p>]]></description>
-      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep06.mp3" length="2783339" type="audio/mpeg"/>
+      <description><![CDATA[<p>تقنية صغيرة غيّرت مصير المعرفة: كيف انتقل الورق من الصين إلى سمرقند وبغداد ثم إلى أوروبا.</p><p>المدة: ٣:٥٨ — Paper: from China to Baghdad.</p>]]></description>
+      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep06-algenib-v2.mp3" length="2868289" type="audio/mpeg"/>
       <itunes:title>الورق: من الصين إلى بغداد</itunes:title>
       <itunes:author>رواق/التاريخ يروي</itunes:author>
       <itunes:summary>تقنية صغيرة غيّرت مصير المعرفة: كيف انتقل الورق من الصين إلى سمرقند وبغداد ثم إلى أوروبا.</itunes:summary>
-      <itunes:duration>00:03:51</itunes:duration>
+      <itunes:duration>00:03:58</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>6</itunes:episode>
       <itunes:season>1</itunes:season>

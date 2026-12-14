@@ -23,7 +23,7 @@ window.PODCAST = [
     t: 'صلاح الدين: من تكريت إلى القدس', te: 'Saladin: from Tikrit to Jerusalem',
     d: 'قائد وحّد مصر والشام، ودخل القدس بغير مذبحة، ومات ولا يملك ما يكفي لجنازته.',
     de: 'A leader who united Egypt and Syria, entered Jerusalem without a massacre, and died without enough for his own funeral.' },
-  { id: 'ep06', story: 'ik01', mins: 4, dur: 232, audio: './audio/ep06.mp3',
+  { id: 'ep06', story: 'ik01', mins: 4, dur: 239, audio: './audio/ep06-algenib-v2.mp3',
     t: 'الورق: من الصين إلى بغداد', te: 'Paper: from China to Baghdad',
     d: 'تقنية صغيرة غيّرت مصير المعرفة: كيف انتقل الورق من الصين إلى سمرقند وبغداد ثم إلى أوروبا.',
     de: 'A small technology that changed the fate of knowledge: how paper travelled from China to Samarkand, Baghdad and Europe.' },

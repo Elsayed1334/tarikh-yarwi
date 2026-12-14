@@ -38,20 +38,31 @@
 <body>
 <header class="top">
   <img src="../../icons/icon-192.png" alt="">
-  <b>بودكاست التاريخ يروي</b>
+  <b data-ar="بودكاست التاريخ يروي" data-en="The Tarikh Yarwi podcast">بودكاست التاريخ يروي</b>
   <span class="sp"></span>
-  <a class="btn" href="../">كل الحلقات</a>
+  <a class="btn" href="../" data-ar="كل الحلقات" data-en="All episodes">كل الحلقات</a>
+  <button class="btn" id="langBtn" aria-label="تبديل اللغة">EN</button>
 </header>
 <div class="wrap">
-  <p class="lead">الحلقة ٨ · 3:34</p>
-  <h1>سقوط جدار برلين</h1>
-  <p class="lead">جدار قسّم مدينة ٢٨ سنة، وسقط في ليلة بسبب مؤتمر صحافي متعجل وضغط شعبي.</p>
+  <p class="lead" data-ar="الحلقة ٨ · 3:34" data-en="Episode 8 · 3:34">الحلقة ٨ · 3:34</p>
+  <h1 data-ar="سقوط جدار برلين" data-en="The fall of the Berlin Wall">سقوط جدار برلين</h1>
+  <p class="lead" data-ar="جدار قسّم مدينة ٢٨ سنة، وسقط في ليلة بسبب مؤتمر صحافي متعجل وضغط شعبي." data-en="A wall that divided a city for 28 years, and fell in one night to a hasty press conference and popular pressure.">جدار قسّم مدينة ٢٨ سنة، وسقط في ليلة بسبب مؤتمر صحافي متعجل وضغط شعبي.</p>
   <audio controls preload="auto" src="../audio/ep08.mp3" style="width:100%"></audio>
+  <p class="lead" data-ar="الصوت بالعربية الفصحى." data-en="The audio is in Modern Standard Arabic.">الصوت بالعربية الفصحى.</p>
   <div class="subs">
-    <a class="btn" href="../../feed.xml">رابط RSS</a>
-    <a class="btn" href="../../#/story/ha09">الحكاية المكتوبة</a>
+    <a class="btn" href="../../feed.xml" data-ar="رابط RSS" data-en="RSS feed">رابط RSS</a>
+    <a class="btn" href="../../#/story/ha09" data-ar="الحكاية المكتوبة" data-en="The written story">الحكاية المكتوبة</a>
   </div>
-  <footer><span>مدة الحلقة 3:34 · الحجم 2.5 ميجابايت · صيغة mp3</span></footer>
+  <footer><span data-ar="مدة الحلقة 3:34 · الحجم 2.5 ميجابايت · صيغة mp3" data-en="Length 3:34 · 2.5 MB · mp3">مدة الحلقة 3:34 · الحجم 2.5 ميجابايت · صيغة mp3</span></footer>
 </div>
+<script>
+(function(){var b=document.getElementById('langBtn'),l='ar';
+try{l=localStorage.getItem('ty_pod_lang')||'ar';}catch(e){}
+function a(){document.documentElement.lang=l==='en'?'en':'ar';document.documentElement.dir=l==='en'?'ltr':'rtl';
+document.querySelectorAll('[data-ar]').forEach(function(el){var v=el.getAttribute(l==='en'?'data-en':'data-ar');if(v)el.textContent=v;});
+b.textContent=l==='en'?'ع':'EN';}
+b.addEventListener('click',function(){l=l==='en'?'ar':'en';try{localStorage.setItem('ty_pod_lang',l);}catch(e){}a();});
+a();})();
+</script>
 </body>
 </html>

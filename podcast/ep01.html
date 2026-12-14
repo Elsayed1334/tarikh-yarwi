@@ -38,20 +38,31 @@
 <body>
 <header class="top">
   <img src="../../icons/icon-192.png" alt="">
-  <b>بودكاست التاريخ يروي</b>
+  <b data-ar="بودكاست التاريخ يروي" data-en="The Tarikh Yarwi podcast">بودكاست التاريخ يروي</b>
   <span class="sp"></span>
-  <a class="btn" href="../">كل الحلقات</a>
+  <a class="btn" href="../" data-ar="كل الحلقات" data-en="All episodes">كل الحلقات</a>
+  <button class="btn" id="langBtn" aria-label="تبديل اللغة">EN</button>
 </header>
 <div class="wrap">
-  <p class="lead">الحلقة ١ · 4:08</p>
-  <h1>كيف بُنيت الأهرامات؟</h1>
-  <p class="lead">حلقة عن أكبر بناء حجري في العالم القديم: الأيدي التي رفعته، والبرديات التي كشفت كيف نُقل الحجر.</p>
+  <p class="lead" data-ar="الحلقة ١ · 4:08" data-en="Episode 1 · 4:08">الحلقة ١ · 4:08</p>
+  <h1 data-ar="كيف بُنيت الأهرامات؟" data-en="How were the pyramids built?">كيف بُنيت الأهرامات؟</h1>
+  <p class="lead" data-ar="حلقة عن أكبر بناء حجري في العالم القديم: الأيدي التي رفعته، والبرديات التي كشفت كيف نُقل الحجر." data-en="The largest stone structure of the ancient world: the hands that raised it, and the papyri that show how the stone moved.">حلقة عن أكبر بناء حجري في العالم القديم: الأيدي التي رفعته، والبرديات التي كشفت كيف نُقل الحجر.</p>
   <audio controls preload="auto" src="../audio/ep01.mp3" style="width:100%"></audio>
+  <p class="lead" data-ar="الصوت بالعربية الفصحى." data-en="The audio is in Modern Standard Arabic.">الصوت بالعربية الفصحى.</p>
   <div class="subs">
-    <a class="btn" href="../../feed.xml">رابط RSS</a>
-    <a class="btn" href="../../#/story/as01">الحكاية المكتوبة</a>
+    <a class="btn" href="../../feed.xml" data-ar="رابط RSS" data-en="RSS feed">رابط RSS</a>
+    <a class="btn" href="../../#/story/as01" data-ar="الحكاية المكتوبة" data-en="The written story">الحكاية المكتوبة</a>
   </div>
-  <footer><span>مدة الحلقة 4:08 · الحجم 2.8 ميجابايت · صيغة mp3</span></footer>
+  <footer><span data-ar="مدة الحلقة 4:08 · الحجم 2.8 ميجابايت · صيغة mp3" data-en="Length 4:08 · 2.8 MB · mp3">مدة الحلقة 4:08 · الحجم 2.8 ميجابايت · صيغة mp3</span></footer>
 </div>
+<script>
+(function(){var b=document.getElementById('langBtn'),l='ar';
+try{l=localStorage.getItem('ty_pod_lang')||'ar';}catch(e){}
+function a(){document.documentElement.lang=l==='en'?'en':'ar';document.documentElement.dir=l==='en'?'ltr':'rtl';
+document.querySelectorAll('[data-ar]').forEach(function(el){var v=el.getAttribute(l==='en'?'data-en':'data-ar');if(v)el.textContent=v;});
+b.textContent=l==='en'?'ع':'EN';}
+b.addEventListener('click',function(){l=l==='en'?'ar':'en';try{localStorage.setItem('ty_pod_lang',l);}catch(e){}a();});
+a();})();
+</script>
 </body>
 </html>

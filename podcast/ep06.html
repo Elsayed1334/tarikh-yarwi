@@ -38,20 +38,31 @@
 <body>
 <header class="top">
   <img src="../../icons/icon-192.png" alt="">
-  <b>بودكاست التاريخ يروي</b>
+  <b data-ar="بودكاست التاريخ يروي" data-en="The Tarikh Yarwi podcast">بودكاست التاريخ يروي</b>
   <span class="sp"></span>
-  <a class="btn" href="../">كل الحلقات</a>
+  <a class="btn" href="../" data-ar="كل الحلقات" data-en="All episodes">كل الحلقات</a>
+  <button class="btn" id="langBtn" aria-label="تبديل اللغة">EN</button>
 </header>
 <div class="wrap">
-  <p class="lead">الحلقة ٦ · 3:52</p>
-  <h1>الورق: من الصين إلى بغداد</h1>
-  <p class="lead">تقنية صغيرة غيّرت مصير المعرفة: كيف انتقل الورق من الصين إلى سمرقند وبغداد ثم إلى أوروبا.</p>
+  <p class="lead" data-ar="الحلقة ٦ · 3:52" data-en="Episode 6 · 3:52">الحلقة ٦ · 3:52</p>
+  <h1 data-ar="الورق: من الصين إلى بغداد" data-en="Paper: from China to Baghdad">الورق: من الصين إلى بغداد</h1>
+  <p class="lead" data-ar="تقنية صغيرة غيّرت مصير المعرفة: كيف انتقل الورق من الصين إلى سمرقند وبغداد ثم إلى أوروبا." data-en="A small technology that changed the fate of knowledge: how paper travelled from China to Samarkand, Baghdad and Europe.">تقنية صغيرة غيّرت مصير المعرفة: كيف انتقل الورق من الصين إلى سمرقند وبغداد ثم إلى أوروبا.</p>
   <audio controls preload="auto" src="../audio/ep06.mp3" style="width:100%"></audio>
+  <p class="lead" data-ar="الصوت بالعربية الفصحى." data-en="The audio is in Modern Standard Arabic.">الصوت بالعربية الفصحى.</p>
   <div class="subs">
-    <a class="btn" href="../../feed.xml">رابط RSS</a>
-    <a class="btn" href="../../#/story/ik01">الحكاية المكتوبة</a>
+    <a class="btn" href="../../feed.xml" data-ar="رابط RSS" data-en="RSS feed">رابط RSS</a>
+    <a class="btn" href="../../#/story/ik01" data-ar="الحكاية المكتوبة" data-en="The written story">الحكاية المكتوبة</a>
   </div>
-  <footer><span>مدة الحلقة 3:52 · الحجم 2.7 ميجابايت · صيغة mp3</span></footer>
+  <footer><span data-ar="مدة الحلقة 3:52 · الحجم 2.7 ميجابايت · صيغة mp3" data-en="Length 3:52 · 2.7 MB · mp3">مدة الحلقة 3:52 · الحجم 2.7 ميجابايت · صيغة mp3</span></footer>
 </div>
+<script>
+(function(){var b=document.getElementById('langBtn'),l='ar';
+try{l=localStorage.getItem('ty_pod_lang')||'ar';}catch(e){}
+function a(){document.documentElement.lang=l==='en'?'en':'ar';document.documentElement.dir=l==='en'?'ltr':'rtl';
+document.querySelectorAll('[data-ar]').forEach(function(el){var v=el.getAttribute(l==='en'?'data-en':'data-ar');if(v)el.textContent=v;});
+b.textContent=l==='en'?'ع':'EN';}
+b.addEventListener('click',function(){l=l==='en'?'ar':'en';try{localStorage.setItem('ty_pod_lang',l);}catch(e){}a();});
+a();})();
+</script>
 </body>
 </html>

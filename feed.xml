@@ -9,7 +9,7 @@
     <description>حكايات التاريخ بصوت مسموع: حلقات من موقع التاريخ يروي، كل حلقة مبنية على حكاية موثّقة بمصادرها، مع فصل واضح بين المؤكد والرواية الشعبية.</description>
     <language>ar</language>
     <copyright>© 2026 رواق/التاريخ يروي</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 03:32:45 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 03:34:56 +0000</lastBuildDate>
     <generator>التاريخ يروي</generator>
     <itunes:author>رواق/التاريخ يروي</itunes:author>
     <itunes:summary>حكايات التاريخ بصوت مسموع: حلقات من موقع التاريخ يروي، كل حلقة مبنية على حكاية موثّقة بمصادرها، مع فصل واضح بين المؤكد والرواية الشعبية.</itunes:summary>
@@ -83,12 +83,12 @@
       <link>https://elsayed1334.github.io/tarikh-yarwi/podcast/ep05.html</link>
       <guid isPermaLink="false">tarikh-yarwi-ep05</guid>
       <pubDate>Mon, 14 Dec 2026 05:30:00 +0000</pubDate>
-      <description><![CDATA[<p>قائد وحّد مصر والشام، ودخل القدس بغير مذبحة، ومات ولا يملك ما يكفي لجنازته.</p><p>المدة: ٣:٤٧ — Saladin: from Tikrit to Jerusalem.</p>]]></description>
-      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep05.mp3" length="2734438" type="audio/mpeg"/>
+      <description><![CDATA[<p>قائد وحّد مصر والشام، ودخل القدس بغير مذبحة، ومات ولا يملك ما يكفي لجنازته.</p><p>المدة: ٤:٢٥ — Saladin: from Tikrit to Jerusalem.</p>]]></description>
+      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep05-algenib-v2.mp3" length="3181445" type="audio/mpeg"/>
       <itunes:title>صلاح الدين: من تكريت إلى القدس</itunes:title>
       <itunes:author>رواق/التاريخ يروي</itunes:author>
       <itunes:summary>قائد وحّد مصر والشام، ودخل القدس بغير مذبحة، ومات ولا يملك ما يكفي لجنازته.</itunes:summary>
-      <itunes:duration>00:03:47</itunes:duration>
+      <itunes:duration>00:04:25</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>5</itunes:episode>
       <itunes:season>1</itunes:season>

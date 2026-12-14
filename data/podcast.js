@@ -19,7 +19,7 @@ window.PODCAST = [
     t: 'حطين: يوم استُعيدت القدس', te: 'Hattin: the day Jerusalem was recovered',
     d: 'كيف حُسمت معركة في يوم حار عند قرني حطين، وبعدها بأشهر دخل صلاح الدين القدس.',
     de: 'How a battle on a hot day at the Horns of Hattin was decided, and how Jerusalem was entered months later.' },
-  { id: 'ep05', story: 'mu09', mins: 4, dur: 228, audio: './audio/ep05.mp3',
+  { id: 'ep05', story: 'mu09', mins: 4, dur: 265, audio: './audio/ep05-algenib-v2.mp3',
     t: 'صلاح الدين: من تكريت إلى القدس', te: 'Saladin: from Tikrit to Jerusalem',
     d: 'قائد وحّد مصر والشام، ودخل القدس بغير مذبحة، ومات ولا يملك ما يكفي لجنازته.',
     de: 'A leader who united Egypt and Syria, entered Jerusalem without a massacre, and died without enough for his own funeral.' },

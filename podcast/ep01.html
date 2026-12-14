@@ -16,7 +16,8 @@
   .wrap{max-width:820px;margin:0 auto;padding:18px 16px 70px}
   header.top{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(13,11,9,.96);backdrop-filter:blur(8px);z-index:5}
   header.top img{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold)}
-  header.top b{font-size:1rem}
+  header.top b{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  header.top .sp{flex:1}
   header.top .sp{flex:1}
   .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:9px 14px;font:inherit;font-size:.9rem;text-decoration:none;cursor:pointer}
   .btn.gold{background:var(--gold);color:#1a1408;border-color:var(--gold);font-weight:700}
@@ -37,8 +38,8 @@
 </head>
 <body>
 <header class="top">
-  <img src="../../icons/icon-192.png" alt="">
-  <b data-ar="بودكاست التاريخ يروي" data-en="The Tarikh Yarwi podcast">بودكاست التاريخ يروي</b>
+  <img src="../icons/icon-192.png" alt="">
+  <b data-ar="بودكاست التاريخ يروي" data-en="Tarikh Yarwi">بودكاست التاريخ يروي</b>
   <span class="sp"></span>
   <a class="btn" href="../" data-ar="كل الحلقات" data-en="All episodes">كل الحلقات</a>
   <button class="btn" id="langBtn" aria-label="تبديل اللغة">EN</button>

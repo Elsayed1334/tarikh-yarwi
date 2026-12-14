@@ -1,97 +1,167 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/">
-<channel>
-  <title>التاريخ يروي</title>
-  <link>https://elsayed1334.github.io/tarikh-yarwi/</link>
-  <language>ar</language>
-  <description>حكايات التاريخ بصوت مسموع: حلقات من موقع التاريخ يروي، كل حلقة مبنية على حكاية موثّقة بمصادرها.</description>
-  <itunes:author>التاريخ يروي</itunes:author>
-  <itunes:owner>
-    <itunes:name>رواق/التاريخ يروي</itunes:name>
-    <itunes:email>elsayedi870@icloud.com</itunes:email>
-  </itunes:owner>
-  <image>
-    <url>https://elsayed1334.github.io/tarikh-yarwi/icons/podcast-cover.jpg</url>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
     <title>التاريخ يروي</title>
     <link>https://elsayed1334.github.io/tarikh-yarwi/</link>
-  </image>
-  <itunes:summary>حكايات التاريخ بصوت مسموع، بمصادر مذكورة لكل معلومة.</itunes:summary>
-  <itunes:type>episodic</itunes:type>
-  <itunes:image href="https://elsayed1334.github.io/tarikh-yarwi/icons/podcast-cover.jpg"/>
-  <itunes:category text="History"/>
-  <itunes:explicit>false</itunes:explicit>
-  <copyright>التاريخ يروي</copyright>
-  <item>
-    <title>كيف بُنيت الأهرامات؟</title>
-    <description>حلقة عن أكبر بناء حجري في العالم القديم: الأيدي التي رفعته، والبرديات التي كشفت كيف نُقل الحجر.</description>
-    <itunes:summary>حلقة عن أكبر بناء حجري في العالم القديم: الأيدي التي رفعته، والبرديات التي كشفت كيف نُقل الحجر.</itunes:summary>
-    <itunes:duration>00:04:08</itunes:duration>
-    <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep01.mp3" length="2978631" type="audio/mpeg"/>
-    <guid isPermaLink="false">tarikh-yarwi-ep01</guid>
-    <pubDate>Sun, 13 Dec 2026 04:00:00 +0000</pubDate>
-  </item>
-  <item>
-    <title>مملكة سبأ وسد مأرب</title>
-    <description>حكاية مملكة قامت على اللبان والماء، وسد عظيم حوّل الصحراء إلى أرض خضراء ثم انهار.</description>
-    <itunes:summary>حكاية مملكة قامت على اللبان والماء، وسد عظيم حوّل الصحراء إلى أرض خضراء ثم انهار.</itunes:summary>
-    <itunes:duration>00:03:48</itunes:duration>
-    <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep02.mp3" length="2735378" type="audio/mpeg"/>
-    <guid isPermaLink="false">tarikh-yarwi-ep02</guid>
-    <pubDate>Sun, 13 Dec 2026 04:01:00 +0000</pubDate>
-  </item>
-  <item>
-    <title>صحيفة المدينة</title>
-    <description>أول وثيقة تنظم العلاقة بين جماعات مختلفة في مدينة واحدة، وما تقوله نصوصها عن العيش المشترك.</description>
-    <itunes:summary>أول وثيقة تنظم العلاقة بين جماعات مختلفة في مدينة واحدة، وما تقوله نصوصها عن العيش المشترك.</itunes:summary>
-    <itunes:duration>00:04:16</itunes:duration>
-    <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep03.mp3" length="3072358" type="audio/mpeg"/>
-    <guid isPermaLink="false">tarikh-yarwi-ep03</guid>
-    <pubDate>Sun, 13 Dec 2026 04:02:00 +0000</pubDate>
-  </item>
-  <item>
-    <title>حطين: يوم استُعيدت القدس</title>
-    <description>كيف حُسمت معركة في يوم حار عند قرني حطين، وبعدها بأشهر دخل صلاح الدين القدس.</description>
-    <itunes:summary>كيف حُسمت معركة في يوم حار عند قرني حطين، وبعدها بأشهر دخل صلاح الدين القدس.</itunes:summary>
-    <itunes:duration>00:03:22</itunes:duration>
-    <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep04.mp3" length="2420655" type="audio/mpeg"/>
-    <guid isPermaLink="false">tarikh-yarwi-ep04</guid>
-    <pubDate>Sun, 13 Dec 2026 04:03:00 +0000</pubDate>
-  </item>
-  <item>
-    <title>صلاح الدين: من تكريت إلى القدس</title>
-    <description>قائد وحّد مصر والشام، ودخل القدس بغير مذبحة، ومات ولا يملك ما يكفي لجنازته.</description>
-    <itunes:summary>قائد وحّد مصر والشام، ودخل القدس بغير مذبحة، ومات ولا يملك ما يكفي لجنازته.</itunes:summary>
-    <itunes:duration>00:03:48</itunes:duration>
-    <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep05.mp3" length="2734438" type="audio/mpeg"/>
-    <guid isPermaLink="false">tarikh-yarwi-ep05</guid>
-    <pubDate>Sun, 13 Dec 2026 04:04:00 +0000</pubDate>
-  </item>
-  <item>
-    <title>الورق: من الصين إلى بغداد</title>
-    <description>تقنية صغيرة غيّرت مصير المعرفة: كيف انتقل الورق من الصين إلى سمرقند وبغداد ثم إلى أوروبا.</description>
-    <itunes:summary>تقنية صغيرة غيّرت مصير المعرفة: كيف انتقل الورق من الصين إلى سمرقند وبغداد ثم إلى أوروبا.</itunes:summary>
-    <itunes:duration>00:03:52</itunes:duration>
-    <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep06.mp3" length="2783339" type="audio/mpeg"/>
-    <guid isPermaLink="false">tarikh-yarwi-ep06</guid>
-    <pubDate>Sun, 13 Dec 2026 04:05:00 +0000</pubDate>
-  </item>
-  <item>
-    <title>سقوط رومة: نهاية أم تحول؟</title>
-    <description>لم ينهار العالم في يوم واحد. حلقة عن أبطأ انهيار في التاريخ وأكثرها سوء فهم.</description>
-    <itunes:summary>لم ينهار العالم في يوم واحد. حلقة عن أبطأ انهيار في التاريخ وأكثرها سوء فهم.</itunes:summary>
-    <itunes:duration>00:03:39</itunes:duration>
-    <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep07.mp3" length="2624410" type="audio/mpeg"/>
-    <guid isPermaLink="false">tarikh-yarwi-ep07</guid>
-    <pubDate>Sun, 13 Dec 2026 04:06:00 +0000</pubDate>
-  </item>
-  <item>
-    <title>سقوط جدار برلين</title>
-    <description>جدار قسّم مدينة ٢٨ سنة، وسقط في ليلة بسبب مؤتمر صحافي متعجل وضغط شعبي.</description>
-    <itunes:summary>جدار قسّم مدينة ٢٨ سنة، وسقط في ليلة بسبب مؤتمر صحافي متعجل وضغط شعبي.</itunes:summary>
-    <itunes:duration>00:03:34</itunes:duration>
-    <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep08.mp3" length="2569240" type="audio/mpeg"/>
-    <guid isPermaLink="false">tarikh-yarwi-ep08</guid>
-    <pubDate>Sun, 13 Dec 2026 04:07:00 +0000</pubDate>
-  </item>
-</channel>
+    <atom:link href="https://elsayed1334.github.io/tarikh-yarwi/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>حكايات التاريخ بصوت مسموع: حلقات من موقع التاريخ يروي، كل حلقة مبنية على حكاية موثّقة بمصادرها، مع فصل واضح بين المؤكد والرواية الشعبية.</description>
+    <language>ar</language>
+    <copyright>© 2026 رواق/التاريخ يروي</copyright>
+    <lastBuildDate>Mon, 14 Dec 2026 02:54:51 +0000</lastBuildDate>
+    <generator>التاريخ يروي</generator>
+    <itunes:author>رواق/التاريخ يروي</itunes:author>
+    <itunes:summary>حكايات التاريخ بصوت مسموع: حلقات من موقع التاريخ يروي، كل حلقة مبنية على حكاية موثّقة بمصادرها، مع فصل واضح بين المؤكد والرواية الشعبية.</itunes:summary>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:owner>
+      <itunes:name>رواق/التاريخ يروي</itunes:name>
+      <itunes:email>elsayedi870@icloud.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://elsayed1334.github.io/tarikh-yarwi/icons/podcast-cover.jpg"/>
+    <itunes:category text="History"/>
+    <itunes:category text="Society &amp; Culture"/>
+    <image>
+      <url>https://elsayed1334.github.io/tarikh-yarwi/icons/podcast-cover.jpg</url>
+      <title>التاريخ يروي</title>
+      <link>https://elsayed1334.github.io/tarikh-yarwi/</link>
+    </image>
+    <item>
+      <title>سقوط جدار برلين</title>
+      <link>https://elsayed1334.github.io/tarikh-yarwi/podcast/ep08.html</link>
+      <guid isPermaLink="false">tarikh-yarwi-ep08</guid>
+      <pubDate>Mon, 14 Dec 2026 06:00:00 +0000</pubDate>
+      <description><![CDATA[<p>جدار قسّم مدينة ٢٨ سنة، وسقط في ليلة بسبب مؤتمر صحافي متعجل وضغط شعبي.</p><p>المدة: ٣:٣٤ — The fall of the Berlin Wall.</p>]]></description>
+      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep08.mp3" length="2569240" type="audio/mpeg"/>
+      <itunes:title>سقوط جدار برلين</itunes:title>
+      <itunes:author>رواق/التاريخ يروي</itunes:author>
+      <itunes:summary>جدار قسّم مدينة ٢٨ سنة، وسقط في ليلة بسبب مؤتمر صحافي متعجل وضغط شعبي.</itunes:summary>
+      <itunes:duration>00:03:34</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>8</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://elsayed1334.github.io/tarikh-yarwi/icons/podcast-cover.jpg"/>
+    </item>
+    <item>
+      <title>سقوط رومة: نهاية أم تحول؟</title>
+      <link>https://elsayed1334.github.io/tarikh-yarwi/podcast/ep07.html</link>
+      <guid isPermaLink="false">tarikh-yarwi-ep07</guid>
+      <pubDate>Mon, 14 Dec 2026 05:50:00 +0000</pubDate>
+      <description><![CDATA[<p>لم ينهار العالم في يوم واحد. حلقة عن أبطأ انهيار في التاريخ وأكثرها سوء فهم.</p><p>المدة: ٣:٣٩ — The fall of Rome: end or transformation?.</p>]]></description>
+      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep07.mp3" length="2624410" type="audio/mpeg"/>
+      <itunes:title>سقوط رومة: نهاية أم تحول؟</itunes:title>
+      <itunes:author>رواق/التاريخ يروي</itunes:author>
+      <itunes:summary>لم ينهار العالم في يوم واحد. حلقة عن أبطأ انهيار في التاريخ وأكثرها سوء فهم.</itunes:summary>
+      <itunes:duration>00:03:39</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>7</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://elsayed1334.github.io/tarikh-yarwi/icons/podcast-cover.jpg"/>
+    </item>
+    <item>
+      <title>الورق: من الصين إلى بغداد</title>
+      <link>https://elsayed1334.github.io/tarikh-yarwi/podcast/ep06.html</link>
+      <guid isPermaLink="false">tarikh-yarwi-ep06</guid>
+      <pubDate>Mon, 14 Dec 2026 05:40:00 +0000</pubDate>
+      <description><![CDATA[<p>تقنية صغيرة غيّرت مصير المعرفة: كيف انتقل الورق من الصين إلى سمرقند وبغداد ثم إلى أوروبا.</p><p>المدة: ٣:٥٢ — Paper: from China to Baghdad.</p>]]></description>
+      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep06.mp3" length="2783339" type="audio/mpeg"/>
+      <itunes:title>الورق: من الصين إلى بغداد</itunes:title>
+      <itunes:author>رواق/التاريخ يروي</itunes:author>
+      <itunes:summary>تقنية صغيرة غيّرت مصير المعرفة: كيف انتقل الورق من الصين إلى سمرقند وبغداد ثم إلى أوروبا.</itunes:summary>
+      <itunes:duration>00:03:52</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>6</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://elsayed1334.github.io/tarikh-yarwi/icons/podcast-cover.jpg"/>
+    </item>
+    <item>
+      <title>صلاح الدين: من تكريت إلى القدس</title>
+      <link>https://elsayed1334.github.io/tarikh-yarwi/podcast/ep05.html</link>
+      <guid isPermaLink="false">tarikh-yarwi-ep05</guid>
+      <pubDate>Mon, 14 Dec 2026 05:30:00 +0000</pubDate>
+      <description><![CDATA[<p>قائد وحّد مصر والشام، ودخل القدس بغير مذبحة، ومات ولا يملك ما يكفي لجنازته.</p><p>المدة: ٣:٤٨ — Saladin: from Tikrit to Jerusalem.</p>]]></description>
+      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep05.mp3" length="2734438" type="audio/mpeg"/>
+      <itunes:title>صلاح الدين: من تكريت إلى القدس</itunes:title>
+      <itunes:author>رواق/التاريخ يروي</itunes:author>
+      <itunes:summary>قائد وحّد مصر والشام، ودخل القدس بغير مذبحة، ومات ولا يملك ما يكفي لجنازته.</itunes:summary>
+      <itunes:duration>00:03:48</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>5</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://elsayed1334.github.io/tarikh-yarwi/icons/podcast-cover.jpg"/>
+    </item>
+    <item>
+      <title>حطين: يوم استُعيدت القدس</title>
+      <link>https://elsayed1334.github.io/tarikh-yarwi/podcast/ep04.html</link>
+      <guid isPermaLink="false">tarikh-yarwi-ep04</guid>
+      <pubDate>Mon, 14 Dec 2026 05:20:00 +0000</pubDate>
+      <description><![CDATA[<p>كيف حُسمت معركة في يوم حار عند قرني حطين، وبعدها بأشهر دخل صلاح الدين القدس.</p><p>المدة: ٣:٢٢ — Hattin: the day Jerusalem was recovered.</p>]]></description>
+      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep04.mp3" length="2420655" type="audio/mpeg"/>
+      <itunes:title>حطين: يوم استُعيدت القدس</itunes:title>
+      <itunes:author>رواق/التاريخ يروي</itunes:author>
+      <itunes:summary>كيف حُسمت معركة في يوم حار عند قرني حطين، وبعدها بأشهر دخل صلاح الدين القدس.</itunes:summary>
+      <itunes:duration>00:03:22</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>4</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://elsayed1334.github.io/tarikh-yarwi/icons/podcast-cover.jpg"/>
+    </item>
+    <item>
+      <title>صحيفة المدينة</title>
+      <link>https://elsayed1334.github.io/tarikh-yarwi/podcast/ep03.html</link>
+      <guid isPermaLink="false">tarikh-yarwi-ep03</guid>
+      <pubDate>Mon, 14 Dec 2026 05:10:00 +0000</pubDate>
+      <description><![CDATA[<p>أول وثيقة تنظم العلاقة بين جماعات مختلفة في مدينة واحدة، وما تقوله نصوصها عن العيش المشترك.</p><p>المدة: ٤:١٦ — The Constitution of Medina.</p>]]></description>
+      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep03.mp3" length="3072358" type="audio/mpeg"/>
+      <itunes:title>صحيفة المدينة</itunes:title>
+      <itunes:author>رواق/التاريخ يروي</itunes:author>
+      <itunes:summary>أول وثيقة تنظم العلاقة بين جماعات مختلفة في مدينة واحدة، وما تقوله نصوصها عن العيش المشترك.</itunes:summary>
+      <itunes:duration>00:04:16</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>3</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://elsayed1334.github.io/tarikh-yarwi/icons/podcast-cover.jpg"/>
+    </item>
+    <item>
+      <title>مملكة سبأ وسد مأرب</title>
+      <link>https://elsayed1334.github.io/tarikh-yarwi/podcast/ep02.html</link>
+      <guid isPermaLink="false">tarikh-yarwi-ep02</guid>
+      <pubDate>Mon, 14 Dec 2026 05:00:00 +0000</pubDate>
+      <description><![CDATA[<p>حكاية مملكة قامت على اللبان والماء، وسد عظيم حوّل الصحراء إلى أرض خضراء ثم انهار.</p><p>المدة: ٣:٤٨ — Sheba and the dam of Marib.</p>]]></description>
+      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep02.mp3" length="2735378" type="audio/mpeg"/>
+      <itunes:title>مملكة سبأ وسد مأرب</itunes:title>
+      <itunes:author>رواق/التاريخ يروي</itunes:author>
+      <itunes:summary>حكاية مملكة قامت على اللبان والماء، وسد عظيم حوّل الصحراء إلى أرض خضراء ثم انهار.</itunes:summary>
+      <itunes:duration>00:03:48</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>2</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://elsayed1334.github.io/tarikh-yarwi/icons/podcast-cover.jpg"/>
+    </item>
+    <item>
+      <title>كيف بُنيت الأهرامات؟</title>
+      <link>https://elsayed1334.github.io/tarikh-yarwi/podcast/ep01.html</link>
+      <guid isPermaLink="false">tarikh-yarwi-ep01</guid>
+      <pubDate>Mon, 14 Dec 2026 04:50:00 +0000</pubDate>
+      <description><![CDATA[<p>حلقة عن أكبر بناء حجري في العالم القديم: الأيدي التي رفعته، والبرديات التي كشفت كيف نُقل الحجر.</p><p>المدة: ٤:٠٨ — How were the pyramids built?.</p>]]></description>
+      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep01.mp3" length="2978631" type="audio/mpeg"/>
+      <itunes:title>كيف بُنيت الأهرامات؟</itunes:title>
+      <itunes:author>رواق/التاريخ يروي</itunes:author>
+      <itunes:summary>حلقة عن أكبر بناء حجري في العالم القديم: الأيدي التي رفعته، والبرديات التي كشفت كيف نُقل الحجر.</itunes:summary>
+      <itunes:duration>00:04:08</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episode>1</itunes:episode>
+      <itunes:season>1</itunes:season>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://elsayed1334.github.io/tarikh-yarwi/icons/podcast-cover.jpg"/>
+    </item>
+  </channel>
 </rss>

@@ -724,7 +724,10 @@ function viewPodcast() {
   }).join('');
   render('<h1>' + T('بودكاست التاريخ يروي') + '</h1>' +
     '<p class="muted small">' + T('حلقات صوتية من حكايات الموقع: نفس المحتوى الموثّق، مسموع بدل ما يكون مقروء.') + '</p>' +
-    '<div class="chips" style="margin:6px 0 14px"><a class="chip gold" href="./feed.xml" target="_blank" rel="noopener">' + T('اشترك في البودكاست (RSS)') + '</a></div>' +
+    '<div class="subs" style="margin:6px 0 14px">' +
+      '<a class="btn primary" href="./podcast/">' + T('صفحة البودكاست') + '</a>' +
+      '<a class="btn" href="./feed.xml" target="_blank" rel="noopener">' + T('رابط RSS') + '</a>' +
+    '</div>' +
     '<div class="ep-list">' + items + '</div>' +
     '<p class="small muted">' + T('الحلقات صوت مسجَّل بيشتغل من غير إنترنت بعد أول تشغيل، وتقدر تسرّع الصوت أو ترجّع للحظة معينة من الشريط.') + '</p>', function () {
     Array.prototype.forEach.call(document.querySelectorAll('[data-play]'), function (b) {

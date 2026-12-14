@@ -3,11 +3,11 @@
    وساعتها يُكتب المسار هنا (مثال: './audio/ep01.mp3') فتُشغَّل الحلقة من الملف مباشرة.
    لو مفيش ملف، الموقع بيقرأ الحلقة بصوت الجهاز (Web Speech API) على المتصفحات الداعمة. */
 window.PODCAST = [
-  { id: 'ep01', story: 'as01', mins: 4, dur: 248, audio: './audio/ep01.mp3',
+  { id: 'ep01', story: 'as01', mins: 4, dur: 248, audio: './audio/ep01-algenib-v2.mp3',
     t: 'كيف بُنيت الأهرامات؟', te: 'How were the pyramids built?',
     d: 'حلقة عن أكبر بناء حجري في العالم القديم: الأيدي التي رفعته، والبرديات التي كشفت كيف نُقل الحجر.',
     de: 'The largest stone structure of the ancient world: the hands that raised it, and the papyri that show how the stone moved.' },
-  { id: 'ep02', story: 'qa09', mins: 4, dur: 228, audio: './audio/ep02.mp3',
+  { id: 'ep02', story: 'qa09', mins: 4, dur: 233, audio: './audio/ep02-algenib-v2.mp3',
     t: 'مملكة سبأ وسد مأرب', te: 'Sheba and the dam of Marib',
     d: 'حكاية مملكة قامت على اللبان والماء، وسد عظيم حوّل الصحراء إلى أرض خضراء ثم انهار.',
     de: 'A kingdom built on frankincense and water, and a great dam that turned desert into farmland before it failed.' },

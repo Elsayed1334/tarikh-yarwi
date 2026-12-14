@@ -9,7 +9,7 @@
     <description>حكايات التاريخ بصوت مسموع: حلقات من موقع التاريخ يروي، كل حلقة مبنية على حكاية موثّقة بمصادرها، مع فصل واضح بين المؤكد والرواية الشعبية.</description>
     <language>ar</language>
     <copyright>© 2026 رواق/التاريخ يروي</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 03:28:08 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 03:30:42 +0000</lastBuildDate>
     <generator>التاريخ يروي</generator>
     <itunes:author>رواق/التاريخ يروي</itunes:author>
     <itunes:summary>حكايات التاريخ بصوت مسموع: حلقات من موقع التاريخ يروي، كل حلقة مبنية على حكاية موثّقة بمصادرها، مع فصل واضح بين المؤكد والرواية الشعبية.</itunes:summary>
@@ -134,12 +134,12 @@
       <link>https://elsayed1334.github.io/tarikh-yarwi/podcast/ep02.html</link>
       <guid isPermaLink="false">tarikh-yarwi-ep02</guid>
       <pubDate>Mon, 14 Dec 2026 05:00:00 +0000</pubDate>
-      <description><![CDATA[<p>حكاية مملكة قامت على اللبان والماء، وسد عظيم حوّل الصحراء إلى أرض خضراء ثم انهار.</p><p>المدة: ٣:٤٧ — Sheba and the dam of Marib.</p>]]></description>
-      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep02.mp3" length="2735378" type="audio/mpeg"/>
+      <description><![CDATA[<p>حكاية مملكة قامت على اللبان والماء، وسد عظيم حوّل الصحراء إلى أرض خضراء ثم انهار.</p><p>المدة: ٣:٥٣ — Sheba and the dam of Marib.</p>]]></description>
+      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep02-algenib-v2.mp3" length="2801520" type="audio/mpeg"/>
       <itunes:title>مملكة سبأ وسد مأرب</itunes:title>
       <itunes:author>رواق/التاريخ يروي</itunes:author>
       <itunes:summary>حكاية مملكة قامت على اللبان والماء، وسد عظيم حوّل الصحراء إلى أرض خضراء ثم انهار.</itunes:summary>
-      <itunes:duration>00:03:47</itunes:duration>
+      <itunes:duration>00:03:53</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>2</itunes:episode>
       <itunes:season>1</itunes:season>
@@ -152,7 +152,7 @@
       <guid isPermaLink="false">tarikh-yarwi-ep01</guid>
       <pubDate>Mon, 14 Dec 2026 04:50:00 +0000</pubDate>
       <description><![CDATA[<p>حلقة عن أكبر بناء حجري في العالم القديم: الأيدي التي رفعته، والبرديات التي كشفت كيف نُقل الحجر.</p><p>المدة: ٤:٠٨ — How were the pyramids built?.</p>]]></description>
-      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep01.mp3" length="2978631" type="audio/mpeg"/>
+      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep01-algenib-v2.mp3" length="2981138" type="audio/mpeg"/>
       <itunes:title>كيف بُنيت الأهرامات؟</itunes:title>
       <itunes:author>رواق/التاريخ يروي</itunes:author>
       <itunes:summary>حلقة عن أكبر بناء حجري في العالم القديم: الأيدي التي رفعته، والبرديات التي كشفت كيف نُقل الحجر.</itunes:summary>

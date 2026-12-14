@@ -27,11 +27,11 @@ window.PODCAST = [
     t: 'الورق: من الصين إلى بغداد', te: 'Paper: from China to Baghdad',
     d: 'تقنية صغيرة غيّرت مصير المعرفة: كيف انتقل الورق من الصين إلى سمرقند وبغداد ثم إلى أوروبا.',
     de: 'A small technology that changed the fate of knowledge: how paper travelled from China to Samarkand, Baghdad and Europe.' },
-  { id: 'ep07', story: 'w01', mins: 4, dur: 219, audio: './audio/ep07.mp3',
+  { id: 'ep07', story: 'w01', mins: 4, dur: 246, audio: './audio/ep07-algenib-v2.mp3',
     t: 'سقوط رومة: نهاية أم تحول؟', te: 'The fall of Rome: end or transformation?',
     d: 'لم ينهار العالم في يوم واحد. حلقة عن أبطأ انهيار في التاريخ وأكثرها سوء فهم.',
     de: 'The world did not collapse in a day. An episode on the slowest collapse in history, and the most misunderstood.' },
-  { id: 'ep08', story: 'ha09', mins: 4, dur: 214, audio: './audio/ep08.mp3',
+  { id: 'ep08', story: 'ha09', mins: 4, dur: 222, audio: './audio/ep08-algenib-v2.mp3',
     t: 'سقوط جدار برلين', te: 'The fall of the Berlin Wall',
     d: 'جدار قسّم مدينة ٢٨ سنة، وسقط في ليلة بسبب مؤتمر صحافي متعجل وضغط شعبي.',
     de: 'A wall that divided a city for 28 years, and fell in one night to a hasty press conference and popular pressure.' }

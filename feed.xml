@@ -9,7 +9,7 @@
     <description>حكايات التاريخ بصوت مسموع: حلقات من موقع التاريخ يروي، كل حلقة مبنية على حكاية موثّقة بمصادرها، مع فصل واضح بين المؤكد والرواية الشعبية.</description>
     <language>ar</language>
     <copyright>© 2026 رواق/التاريخ يروي</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 03:36:27 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 03:38:33 +0000</lastBuildDate>
     <generator>التاريخ يروي</generator>
     <itunes:author>رواق/التاريخ يروي</itunes:author>
     <itunes:summary>حكايات التاريخ بصوت مسموع: حلقات من موقع التاريخ يروي، كل حلقة مبنية على حكاية موثّقة بمصادرها، مع فصل واضح بين المؤكد والرواية الشعبية.</itunes:summary>
@@ -32,12 +32,12 @@
       <link>https://elsayed1334.github.io/tarikh-yarwi/podcast/ep08.html</link>
       <guid isPermaLink="false">tarikh-yarwi-ep08</guid>
       <pubDate>Mon, 14 Dec 2026 06:00:00 +0000</pubDate>
-      <description><![CDATA[<p>جدار قسّم مدينة ٢٨ سنة، وسقط في ليلة بسبب مؤتمر صحافي متعجل وضغط شعبي.</p><p>المدة: ٣:٣٤ — The fall of the Berlin Wall.</p>]]></description>
-      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep08.mp3" length="2569240" type="audio/mpeg"/>
+      <description><![CDATA[<p>جدار قسّم مدينة ٢٨ سنة، وسقط في ليلة بسبب مؤتمر صحافي متعجل وضغط شعبي.</p><p>المدة: ٣:٤٢ — The fall of the Berlin Wall.</p>]]></description>
+      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep08-algenib-v2.mp3" length="2666729" type="audio/mpeg"/>
       <itunes:title>سقوط جدار برلين</itunes:title>
       <itunes:author>رواق/التاريخ يروي</itunes:author>
       <itunes:summary>جدار قسّم مدينة ٢٨ سنة، وسقط في ليلة بسبب مؤتمر صحافي متعجل وضغط شعبي.</itunes:summary>
-      <itunes:duration>00:03:34</itunes:duration>
+      <itunes:duration>00:03:42</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>8</itunes:episode>
       <itunes:season>1</itunes:season>
@@ -49,12 +49,12 @@
       <link>https://elsayed1334.github.io/tarikh-yarwi/podcast/ep07.html</link>
       <guid isPermaLink="false">tarikh-yarwi-ep07</guid>
       <pubDate>Mon, 14 Dec 2026 05:50:00 +0000</pubDate>
-      <description><![CDATA[<p>لم ينهار العالم في يوم واحد. حلقة عن أبطأ انهيار في التاريخ وأكثرها سوء فهم.</p><p>المدة: ٣:٣٨ — The fall of Rome: end or transformation?.</p>]]></description>
-      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep07.mp3" length="2624410" type="audio/mpeg"/>
+      <description><![CDATA[<p>لم ينهار العالم في يوم واحد. حلقة عن أبطأ انهيار في التاريخ وأكثرها سوء فهم.</p><p>المدة: ٤:٠٦ — The fall of Rome: end or transformation?.</p>]]></description>
+      <enclosure url="https://elsayed1334.github.io/tarikh-yarwi/audio/ep07-algenib-v2.mp3" length="2955747" type="audio/mpeg"/>
       <itunes:title>سقوط رومة: نهاية أم تحول؟</itunes:title>
       <itunes:author>رواق/التاريخ يروي</itunes:author>
       <itunes:summary>لم ينهار العالم في يوم واحد. حلقة عن أبطأ انهيار في التاريخ وأكثرها سوء فهم.</itunes:summary>
-      <itunes:duration>00:03:38</itunes:duration>
+      <itunes:duration>00:04:06</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episode>7</itunes:episode>
       <itunes:season>1</itunes:season>

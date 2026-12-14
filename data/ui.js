@@ -1,5 +1,13 @@
 /* التاريخ يروي — قاموس الواجهة (عربي → English). المفتاح هو النص العربي نفسه. */
 window.UI_EN = {
+  'التاريخ يروي': 'Tarikh Yarwi',
+  'شبكة الحكايات': 'Story network',
+  'مملكة الحواديت': 'Story Kingdom',
+  'اقتباس': 'Eqtbas',
+  'تحدي الحروف': 'Word Connect',
+  'جاوب لو تقدر': 'Jawab',
+  'ألواني': 'Alwani',
+  'رواق': 'Riwaq',
   'الرئيسية': 'Home',
   'الأقسام': 'Sections',
   'التحدي': 'Challenge',

@@ -1,5 +1,5 @@
 /* التاريخ يروي — service worker */
-var V = 'ty-v1.0.51';
+var V = 'ty-v1.0.52';
 var SHELL = [
   './', './index.html', './style.css', './app.js', './mp.js', './manifest.webmanifest', './feed.xml', './podcast/index.html', './podcast/ep01.html', './podcast/ep02.html', './podcast/ep03.html', './podcast/ep04.html', './podcast/ep05.html', './podcast/ep06.html', './podcast/ep07.html', './podcast/ep08.html',
   './data/ui.js', './data/en1.js', './data/en2.js', './data/en3.js', './data/en4.js', './data/en5.js', './data/en6.js', './data/en7.js', './data/en8.js', './data/en9.js', './data/en10.js', './data/en11.js', './data/en12.js', './data/en13.js', './data/en14.js', './data/en15.js', './data/en16.js', './data/en17.js', './data/en18.js', './data/en19.js', './data/en20.js', './data/en21.js', './data/en22.js', './data/en23.js', './data/en24.js', './data/en25.js', './data/podcast.js', './data/kings.js', './data/wars.js', './data/wars2.js', './data/civs.js', './data/s1.js', './data/s2.js', './data/s3.js', './data/s4.js', './data/s5.js',

@@ -208,32 +208,6 @@ window.STORY_EN = Object.assign(window.STORY_EN || {}, {
 ]
 }
 },
-"al105": {
-"t": "The Nabataeans and Petra: a city in the rock",
-"tags": [
-"Jordan",
-"Nabataeans",
-"trade"
-],
-"intro": "An Arab people carved a city out of rock and controlled the incense trade between Arabia and the Mediterranean.",
-"body": [
-"The Nabataeans were an Arab people who settled between northern Arabia and southern Syria, centred on Petra in Jordan, flourishing between the fourth century BCE and the second century CE on the incense and spice trade.",
-"They carved façades and tombs into rock, built a precise water system in desert terrain, and minted coins. Rome annexed their kingdom in 106 CE, but Petra remained a trading centre until routes shifted."
-],
-"known": {
-"yes": [
-"The Nabataeans were centred on Petra.",
-"They thrived on incense and spice trade.",
-"They built a desert water system.",
-"Rome annexed their kingdom in 106 CE."
-],
-"no": [
-"That Petra is a Roman building.",
-"That the Nabataeans had no writing or coins.",
-"That the city remained a major trade centre after Islam."
-]
-}
-},
 "al106": {
 "t": "Palmyra: the desert kingdom and Zenobia",
 "tags": [

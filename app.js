@@ -27,6 +27,9 @@ S.forEach(function (st) {
   });
 });
 var SMAP = {}; S.forEach(function (s) { SMAP[s.id] = s; });
+/* redirects: قصص دُمجت في غيرها */
+var STORY_ALIAS = { 'al105': 'qa10' };
+Object.keys(STORY_ALIAS).forEach(function (k) { if (!SMAP[k] && SMAP[STORY_ALIAS[k]]) SMAP[k] = SMAP[STORY_ALIAS[k]]; });
 
 /* ---------- helpers ---------- */
 var app = document.getElementById('app');

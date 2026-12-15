@@ -27,28 +27,28 @@ window.STORY_EN = Object.assign(window.STORY_EN || {}, {
 }
 },
 "al134": {
-"t": "Kanem-Bornu: an empire in the central Sudan",
+"t": "Songhai: the last great Sahel empire",
 "tags": [
-"Africa",
-"Chad",
-"Islamic world"
+"Mali",
+"Islamic world",
+"trade"
 ],
-"intro": "An Islamic empire around Lake Chad that lasted about a thousand years and lived on trans-Saharan trade.",
+"intro": "An Islamic empire on the Niger that succeeded Mali, stretching from the river to Timbuktu and Djenne.",
 "body": [
-"The Kanem-Bornu empire arose around Lake Chad (in today's Chad, Niger and Nigeria), adopted Islam in the eleventh century, and survived in various forms into the nineteenth century.",
-"Its wealth came from Saharan trade (salt, slaves, horses) and farming, and its capital Bornu was a centre of Islamic learning. Its records include the 'Girgam' of its kings, and it is one of Africa's longest-lived polities."
+"Songhai rose in the fifteenth century under Sunni Ali Ber and his son Askia Muhammad, and stretched from the Niger to Timbuktu and Djenne, the last of the great Sahel empires.",
+"It rested on Saharan trade, gold and salt, and built a central administration and Islamic courts. It fell to a Moroccan invasion in 1591 at the battle of Tondibi and broke into small kingdoms."
 ],
 "known": {
 "yes": [
-"Kanem-Bornu arose around Lake Chad.",
-"It adopted Islam in the eleventh century.",
-"Its wealth came from Saharan trade and farming.",
-"It survived in various forms into the nineteenth century."
+"Songhai rose in the fifteenth century.",
+"It stretched to Timbuktu and Djenne.",
+"It fell to Morocco in 1591 at Tondibi.",
+"It lived on gold and salt trade."
 ],
 "no": [
-"That it was a Christian empire.",
-"That it arose in southern Africa.",
-"That it ended in the thirteenth century."
+"That Songhai was a Christian empire.",
+"That it came centuries before Mali.",
+"That Portugal destroyed it."
 ]
 }
 },
@@ -79,28 +79,28 @@ window.STORY_EN = Object.assign(window.STORY_EN || {}, {
 }
 },
 "al136": {
-"t": "Timbuktu: the city of learning in the Sahel",
+"t": "The Hausa city-states: Kano and Katsina",
 "tags": [
-"Mali",
+"Nigeria",
 "Islamic world",
-"scholarship"
+"cities"
 ],
-"intro": "A city in Mali that became a centre of learning and trade, with its university and mud-brick mosques among Africa's best-known monuments.",
+"intro": "A network of walled cities in northern Nigeria built on trade, textiles and religious learning, never a single kingdom.",
 "body": [
-"Timbuktu in Mali grew as a trading centre on the Niger, and peaked under the Mali and Songhai empires between the fourteenth and sixteenth centuries, with the Djinguereber and Sankore mosques.",
-"It was a centre for copying manuscripts and for religious and astronomical learning, and its libraries hold hundreds of thousands of manuscripts today. Its decline came with the Moroccan invasion of 1591 and shifting trade routes."
+"The Hausa cities (Kano, Katsina, Zazzau and others) emerged as walled towns in northern Nigeria from the eleventh century, trading across the Sahara in salt, slaves, textiles and dyes.",
+"In the nineteenth century they became part of the Sokoto Caliphate. The cities were centres of Islamic learning and manuscript copying, the title of Sultan of Kano survives, and the old cities and walls are listed heritage."
 ],
 "known": {
 "yes": [
-"Timbuktu grew as a trading centre on the Niger.",
-"It peaked under Mali and Songhai.",
-"It was a centre for copying manuscripts.",
-"It declined after the Moroccan invasion of 1591."
+"The Hausa cities emerged as walled towns from the eleventh century.",
+"They traded in salt, textiles and dyes.",
+"They joined the Sokoto Caliphate in the nineteenth century.",
+"They were never one unified kingdom."
 ],
 "no": [
-"That Timbuktu was a modern industrial city.",
-"That it had no scholars.",
-"That it flourished after 1600."
+"That the Hausa were one centralised empire.",
+"That their cities had no walls.",
+"That they had no Saharan trade."
 ]
 }
 },
@@ -261,54 +261,54 @@ window.STORY_EN = Object.assign(window.STORY_EN || {}, {
 }
 },
 "al143": {
-"t": "Aksum: a kingdom of the Red Sea",
+"t": "Buganda: a kingdom on Lake Victoria",
 "tags": [
-"Ethiopia",
-"Aksum",
-"trade"
+"Uganda",
+"Africa",
+"kingdoms"
 ],
-"intro": "A kingdom on the Ethiopian highlands that controlled Red Sea trade, and was among the first states to make Christianity its official religion.",
+"intro": "A central African kingdom that built a centralised political system by Lake Victoria, with a monarchy that survives today.",
 "body": [
-"The kingdom of Aksum arose in northern Ethiopia and Eritrea from the first century CE, and controlled the port of Adulis and trade routes between India, the Red Sea and Egypt.",
-"It minted coins, built huge stone obelisks, and its king Ezana adopted Christianity in the fourth century. It declined as trade routes shifted and pressure came from southern Arabia, and its cities were abandoned from the seventh century on."
+"Buganda arose in the fourteenth century on the shores of Lake Victoria, ruled by a kabaka with a council and county chiefs (saza), on an economy of bananas, farming and trade.",
+"In the nineteenth century Arab then British traders arrived, a 1900 agreement placed Buganda inside the Uganda Protectorate, and the monarchy remained part of the state and was restored constitutionally in 1993."
 ],
 "known": {
 "yes": [
-"Aksum arose in northern Ethiopia from the first century CE.",
-"It controlled Adulis and Red Sea routes.",
-"It adopted Christianity in the fourth century.",
-"It minted coins and built obelisks."
+"Buganda arose in the fourteenth century on Lake Victoria.",
+"A kabaka ruled with a council and county chiefs.",
+"Its economy rested on bananas and farming.",
+"The monarchy was restored constitutionally in 1993."
 ],
 "no": [
-"That Aksum was an Islamic kingdom.",
-"That it arose in southern Africa.",
-"That it had no coinage."
+"That Buganda was a Portuguese colony.",
+"That it had no central system.",
+"That the monarchy ended permanently in 1967."
 ]
 }
 },
 "al144": {
-"t": "The Kingdom of Kongo: a state in central Africa",
+"t": "Solomonic Ethiopia: a dynasty claiming Solomon",
 "tags": [
+"Ethiopia",
 "Africa",
-"Kongo",
-"trade"
+"kingdoms"
 ],
-"intro": "A kingdom in central Africa founded in the fourteenth century that dealt with Portugal, then collapsed under the pressure of the slave trade.",
+"intro": "A dynasty that ruled Ethiopia from 1270 to 1974 and based its legitimacy on a Solomonic lineage and the Queen of Sheba story.",
 "body": [
-"The Kingdom of Kongo arose in the fourteenth century in northern Angola and what is now south-western DR Congo, with its capital at Mbanza Kongo, ruled by kings (mani Kongo) with an administration and taxes.",
-"It made contact with Portugal from 1483, and its king converted to Christianity, but the slave trade and civil wars weakened it in the seventeenth and eighteenth centuries, and its central power broke up."
+"The Solomonic dynasty took power in 1270 after the Zagwe, and grounded its legitimacy in the Kebra Nagast, which links Ethiopian kings to Solomon and the Queen of Sheba.",
+"Kings such as Amda Seyon and Zara Yaqob expanded the state and fought Islamic sultanates such as Adal. In 1974 a military coup overthrew Haile Selassie and the dynasty ended."
 ],
 "known": {
 "yes": [
-"The Kingdom of Kongo arose in the fourteenth century.",
-"Its capital was Mbanza Kongo.",
-"It made contact with Portugal from 1483.",
-"It was weakened by the slave trade and civil wars."
+"The Solomonic dynasty ruled from 1270.",
+"Its legitimacy was tied to the Queen of Sheba story.",
+"It fought Islamic sultanates such as Adal.",
+"It ended with the 1974 coup."
 ],
 "no": [
-"That Kongo was a European colony from the start.",
-"That it had no central administration.",
-"That it flourished in the nineteenth century."
+"That it was a Muslim dynasty.",
+"That it began in the eighteenth century.",
+"That it ended in 1936."
 ]
 }
 }

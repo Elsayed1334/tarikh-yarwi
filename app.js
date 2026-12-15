@@ -179,8 +179,28 @@ function viewCats() {
 }
 
 function viewCat(id) {
+  var bits = String(id || '').split('/'), sub = bits[1] || '';
+  id = bits[0];
   var c = CATMAP[id]; if (!c) return viewCats();
   var list = S.filter(function (s) { return s.cat === id; });
+  var groups = (id === 'alam' && window.WORLD_SUBS) ? window.WORLD_SUBS : null;
+  if (groups && sub) {
+    var g = null; groups.forEach(function (x) { if (x.id === sub) g = x; });
+    if (g) list = list.filter(function (s) { return g.ids.indexOf(s.id) !== -1; });
+  }
+  if (groups) {
+    var all = S.filter(function (s) { return s.cat === id; }).length;
+    var chips = '<div class="chips" style="margin-bottom:10px"><a class="chip' + (sub ? '' : ' gold') + '" href="#/cat/alam">' + T('كل الحضارات') + ' (' + num(all) + ')</a>' +
+      groups.map(function (g) {
+        var n = S.filter(function (s) { return s.cat === id && g.ids.indexOf(s.id) !== -1; }).length;
+        if (!n) return '';
+        return '<a class="chip' + (sub === g.id ? ' gold' : '') + '" href="#/cat/alam/' + g.id + '">' + T(g.n) + ' (' + num(n) + ')</a>';
+      }).join('') + '</div>';
+    var head = '<h1>' + esc(T(c.n)) + (sub ? ' · ' + esc(T((function () { var q = null; groups.forEach(function (x) { if (x.id === sub) q = x; }); return q ? q.n : ''; })())) : '') + '</h1>' +
+      '<p class="muted small">' + esc(T(c.d)) + '</p>' + chips +
+      '<div class="chips"><span class="chip gold">' + num(list.length) + ' ' + T('حكاية') + '</span></div>';
+    return render(head + '<div class="list">' + list.map(function (s) { return card(s); }).join('') + '</div>');
+  }
   var tags = {}; list.forEach(function (s) { (s.tags || []).forEach(function (t) { tags[t] = (tags[t] || 0) + 1; }); });
   render('<h1>' + esc(c.n) + '</h1><p class="muted small">' + esc(c.d) + '</p>' +
     '<div class="chips"><span class="chip gold">' + num(list.length) + ' حكاية</span>' +

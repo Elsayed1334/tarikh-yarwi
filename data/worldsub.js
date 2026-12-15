@@ -2,14 +2,14 @@
    كل حكاية عالمية تُنسب إلى منطقة واحدة، والأقسام تُستخدم كمرشّح داخل صفحة القسم. */
 window.WORLD_SUBS = [
   { id: 'mideast',     n: 'الشرق الأدنى ومصر',    ids: ['al01','al02','al03','al04','al05','al08'] },
-  { id: 'islamic',     n: 'العالم الإسلامي',      ids: ['al61','al62'] },
-  { id: 'centralasia', n: 'فارس وآسيا الوسطى',    ids: ['al11','al29','al30','al31','al32','al33','al34','al35','al36'] },
-  { id: 'southasia',   n: 'جنوب آسيا',            ids: ['al12','al25','al26','al27','al28','al68'] },
-  { id: 'eastasia',    n: 'شرق آسيا',             ids: ['al13','al14','al15','al16','al17','al18','al19','al20','al21','al22','al67'] },
-  { id: 'seasia',      n: 'جنوب شرق آسيا',        ids: ['al23','al24'] },
-  { id: 'europe',      n: 'أوروبا واليونان وروما', ids: ['al06','al07','al09','al10','al58','al59','al60','al63','al64','al65','al66','al72'] },
-  { id: 'africa',      n: 'أفريقيا',              ids: ['al49','al50','al51','al52','al53','al54','al55','al56','al57','al69'] },
-  { id: 'americas',    n: 'الأمريكتان',           ids: ['al37','al38','al39','al40','al41','al42','al43','al44','al47','al48','al70'] },
+  { id: 'islamic',     n: 'العالم الإسلامي',      ids: ['al61','al62','al82'] },
+  { id: 'centralasia', n: 'فارس وآسيا الوسطى',    ids: ['al11','al29','al30','al31','al32','al33','al34','al35','al36','al73'] },
+  { id: 'southasia',   n: 'جنوب آسيا',            ids: ['al12','al25','al26','al27','al28','al68','al81'] },
+  { id: 'eastasia',    n: 'شرق آسيا',             ids: ['al13','al14','al15','al16','al17','al18','al19','al20','al21','al22','al67','al79','al80'] },
+  { id: 'seasia',      n: 'جنوب شرق آسيا',        ids: ['al23','al24','al77','al78'] },
+  { id: 'europe',      n: 'أوروبا واليونان وروما', ids: ['al06','al07','al09','al10','al58','al59','al60','al63','al64','al65','al66','al72','al74','al75','al76'] },
+  { id: 'africa',      n: 'أفريقيا',              ids: ['al49','al50','al51','al52','al53','al54','al55','al56','al57','al69','al83'] },
+  { id: 'americas',    n: 'الأمريكتان',           ids: ['al37','al38','al39','al40','al41','al42','al43','al44','al47','al48','al70','al84'] },
   { id: 'oceania',     n: 'أوقيانوسيا',           ids: ['al45','al46','al71'] }
 ];
 window.WORLD_SUB_OF = (function () {

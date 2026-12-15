@@ -1,9 +1,9 @@
 /* التاريخ يروي — service worker */
-var V = 'ty-v1.0.36';
+var V = 'ty-v1.0.37';
 var SHELL = [
   './', './index.html', './style.css', './app.js', './mp.js', './manifest.webmanifest', './feed.xml', './podcast/index.html', './podcast/ep01.html', './podcast/ep02.html', './podcast/ep03.html', './podcast/ep04.html', './podcast/ep05.html', './podcast/ep06.html', './podcast/ep07.html', './podcast/ep08.html',
-  './data/ui.js', './data/en1.js', './data/en2.js', './data/en3.js', './data/en4.js', './data/en5.js', './data/en6.js', './data/en7.js', './data/en8.js', './data/en9.js', './data/en10.js', './data/en11.js', './data/podcast.js', './data/kings.js', './data/wars.js', './data/wars2.js', './data/civs.js', './data/s1.js', './data/s2.js', './data/s3.js', './data/s4.js', './data/s5.js',
-  './data/s6.js', './data/s7.js', './data/s8.js', './data/s9.js', './data/s10.js',
+  './data/ui.js', './data/en1.js', './data/en2.js', './data/en3.js', './data/en4.js', './data/en5.js', './data/en6.js', './data/en7.js', './data/en8.js', './data/en9.js', './data/en10.js', './data/en11.js', './data/en12.js', './data/podcast.js', './data/kings.js', './data/wars.js', './data/wars2.js', './data/civs.js', './data/s1.js', './data/s2.js', './data/s3.js', './data/s4.js', './data/s5.js',
+  './data/s6.js', './data/s7.js', './data/s8.js', './data/s9.js', './data/s10.js', './data/s11.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/logo-hero.jpg', './icons/podcast-cover.jpg',
   './fonts/cairo-400.woff2', './fonts/cairo-700.woff2', './fonts/Amiri-Bold.ttf'
 ];

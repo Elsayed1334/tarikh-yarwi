@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://elsayed1334.github.io/tarikh-yarwi/sitemap.xml
+Sitemap: https://tarikh.itqan-ifrs.com/sitemap.xml

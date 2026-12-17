@@ -1,0 +1,7 @@
+/* ===== هوية A على التاريخ يروي ===== */
+:root{
+  --bg:#f7f3e9; --bg-2:#efe8d8; --card:#fffdf8; --card-2:#f7f3e9;
+  --gold:#a97a12; --gold-2:#c9a86a; --gold-dim:rgba(169,122,18,.2);
+  --ink:#1d2a24; --muted:#5a6a61; --muted-2:#7b8880; --green:#0b6b4f;
+}
+body.v-a{ background:#f7f3e9 !important; color:#1d2a24 !important; font-family:"Cairo","Noto Sans Arabic","Segoe UI",system-ui,sans-serif; }

@@ -67,7 +67,7 @@ function idsFromSeed(seed, n) {
     .sort(function (a, b) { return a.k - b.k; }).slice(0, n).map(function (x) { return x.id; });
 }
 function siteUrl() {
-  if (location.protocol === 'file:' || location.origin === 'null') return 'https://elsayed1334.github.io/tarikh-yarwi/';
+  if (location.protocol === 'file:' || location.origin === 'null') return 'https://tarikh.itqan-ifrs.com/';
   return location.origin + location.pathname;
 }
 function parseHashQuery() {
